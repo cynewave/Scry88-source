@@ -1,4 +1,5 @@
 import os
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -8,6 +9,9 @@ os.environ["QT_QPA_PLATFORM"] = "offscreen"
 from scry88 import devices, lianli, onboard, profile, runtime, sensors, service, theme, units
 from scry88.application import W, Workspace
 from scry88.welcome import Setup
+
+sys.path.insert(0, str(Path(__file__).parent))
+import waits
 
 
 class Base(unittest.TestCase):
@@ -206,9 +210,10 @@ class Finding(Base):
         for panel in (one, two):
             panel.__enter__.return_value = panel
         one.frame.side_effect = OSError("disconnected")
+        sleep, wait = waits.own()
         with (
             patch.object(lianli, "Panel", side_effect=[one] + [PermissionError()] * 7 + [two]) as factory,
-            patch.object(runtime.time, "sleep") as wait,
+            patch.object(runtime.time, "sleep", sleep),
         ):
             runtime.run(path, usb=True, frames=1)
         self.assertEqual([c.args[0] for c in factory.call_args_list], [None] + ["1-3"] * 8)

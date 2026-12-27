@@ -15,8 +15,8 @@ To build from source, download the repository ZIP, extract it and open a termina
 ```bash
 sudo apt update
 sudo apt install python3 dpkg
-python3 packaging/build.py deb --out build-101
-cd build-101
+python3 packaging/build.py deb --out build-102
+cd build-102
 sudo apt install ./scry88_1.0.2-1_all.deb
 ```
 
@@ -26,8 +26,8 @@ The package accepts PyQt6 on systems without PySide6. For video, widget sound an
 
 ```bash
 sudo dnf install python3 rpm-build tar
-python3 packaging/build.py rpm --out build-101
-cd build-101
+python3 packaging/build.py rpm --out build-102
+cd build-102
 sudo dnf install ./scry88-1.0.2-1.noarch.rpm
 ```
 
@@ -37,8 +37,8 @@ For video, widget sound and desktop integration, the recommended packages are `f
 
 ```bash
 sudo pacman -Syu --needed base-devel python libarchive zstd tar
-python3 packaging/build.py arch --out build-101
-cd build-101
+python3 packaging/build.py arch --out build-102
+cd build-102
 sudo pacman -U ./scry88-1.0.2-1-any.pkg.tar.zst
 ```
 

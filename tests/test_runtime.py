@@ -10,6 +10,9 @@ from unittest.mock import MagicMock, patch
 os.environ["QT_QPA_PLATFORM"] = "offscreen"
 from scry88 import designer, media, playback, profile, runtime, theme
 
+sys.path.insert(0, str(Path(__file__).parent))
+import waits
+
 
 class Runtime(unittest.TestCase):
     def setUp(self):
@@ -67,11 +70,12 @@ class Runtime(unittest.TestCase):
         for panel in (one, two):
             panel.__enter__.return_value = panel
         one.frame.side_effect = RuntimeError("disconnect")
+        sleep, wait = waits.own()
         with (
             patch(
                 "scry88.lianli.Panel", side_effect=[one, FileNotFoundError(), two]
             ) as factory,
-            patch("scry88.runtime.time.sleep") as wait,
+            patch("scry88.runtime.time.sleep", sleep),
         ):
             self.assertEqual(runtime.run(self.file, usb=True, frames=1), 0)
         self.assertEqual(
@@ -93,9 +97,10 @@ class Runtime(unittest.TestCase):
             if control.poll.call_count == 2:
                 control.reload = True
         control.poll.side_effect = refresh
+        sleep, wait = waits.own()
         with (
             patch("scry88.lianli.Panel", side_effect=[one, two]),
-            patch.object(runtime.time, "sleep") as wait,
+            patch.object(runtime.time, "sleep", sleep),
             patch.object(runtime.render, "Sensors", wraps=runtime.render.Sensors) as samples,
         ):
             runtime.run(self.file, usb=True, frames=1, controls=control)

@@ -1,8 +1,12 @@
+import sys
 import unittest
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 from scry88 import runtime, trial
+
+sys.path.insert(0, str(Path(__file__).parent))
+import waits
 
 
 class Rollback(unittest.TestCase):
@@ -53,13 +57,14 @@ class Rollback(unittest.TestCase):
         panel = MagicMock()
         panel.__enter__.return_value = panel
         panel.frame.side_effect = OSError("unplugged")
+        sleep, wait = waits.own()
         with (
             patch("scry88.lianli.Panel", return_value=panel),
-            patch.object(runtime.time, "sleep") as sleep,
+            patch.object(runtime.time, "sleep", sleep),
         ):
             with self.assertRaisesRegex(RuntimeError, "Trial stopped"):
                 runtime.run(
                     "examples/day.scryprofile", usb=True, fail_fast=True, frames=1
                 )
-            sleep.assert_not_called()
+            wait.assert_not_called()
             panel.__exit__.assert_called_once()
