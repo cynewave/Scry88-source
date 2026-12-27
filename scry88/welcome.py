@@ -83,7 +83,7 @@ class Setup(W.QDialog):
             self.turn.addItem(label, angle)
         self.theme = W.QComboBox()
         self.theme.setAccessibleName("Starting theme")
-        for name, title in onboard.THEMES.items():
+        for name, title in onboard.STARTERS.items():
             self.theme.addItem(title, name)
         line.addWidget(self.turn, 1)
         line.addWidget(self.theme, 1)
@@ -205,17 +205,16 @@ class Setup(W.QDialog):
     def show_theme(self):
         if self.existing:
             return
-        doc = orient.turn(
-            theme.read(onboard.TEMPLATES / (self.theme.currentData() + ".yaml")),
-            self.turn.currentData(),
-        )
+        name, angle = self.theme.currentData(), self.turn.currentData()
+        doc = onboard.starting_layout(name, angle)
+        art = onboard.preview_art(name, orient.landscape(angle)) if name in onboard.SCENES else None
         warm = self.heat.currentData()
         values = dict(
             SAMPLE,
             time="2:45 PM" if self.clock.currentData() == 12 else "14:45",
             **{"gpu0.temperature": units.temperature(54, warm, 0)},
         )
-        image = render.render(doc, values)
+        image = render.render(doc, values, art.resize(theme.validate(doc)) if art else None)
         image.thumbnail((580, 260))
         self.preview.setPixmap(pixmap(image))
 

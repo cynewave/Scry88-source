@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1
+
+- Breakwater, Stillwater and Meridian include original portrait and landscape artwork in Setup and Themes.
+- Follow widget settings is always available. The preview applies lock visibility and manual privacy choices.
+- Customize the private clock with five styles, installed fonts, size, colors and dimming.
+- Copy and paste widget selections, save styles and find settings in Panel and Widget options.
+
 ## 1.0.0
 
 First public version.

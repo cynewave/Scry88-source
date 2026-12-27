@@ -150,6 +150,10 @@ class Grip(W.QGraphicsRectItem):
 def menu(editor):
     menu = W.QMenu(editor)
     editor.arrange_actions = []
+    from . import looks
+    for name in ("Duplicate", "Copy widgets", "Paste widgets"):
+        menu.addAction(editor.actions_by_name[name])
+    menu.addSeparator()
     panel = menu.addMenu("Align selection to display")
     menu.addSeparator()
     for axis, names in enumerate(
@@ -193,5 +197,7 @@ def menu(editor):
     menu.addSeparator()
     add("Copy style", editor.copy_style, 1, "Ctrl+Alt+C")
     editor.paste_action = add("Paste style", editor.paste_style, 1, "Ctrl+Alt+V")
+    for command, least in (("Save", 1), ("Apply", 1), ("Delete", 0)):
+        add(command + " widget style…", lambda op=command: looks.manage(editor, op), least)
     add("Dashboard colors…", editor.dashboard_colors, 0)
     return menu

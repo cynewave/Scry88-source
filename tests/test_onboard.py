@@ -35,6 +35,13 @@ class Base(unittest.TestCase):
 
 
 class Steps(Base):
+    def test_starter_art(self):
+        from scry88 import media
+        profile_path = onboard.create("stillwater", 180)
+        layout = profile_path.with_name("dashboard.yaml")
+        self.assertEqual(theme.read(layout), onboard.starting_layout("stillwater", 180))
+        self.assertEqual(media.load_binding(layout)[0], str(onboard.artwork("stillwater", 180)))
+
     def test_first_dashboard(self):
         self.assertTrue(onboard.needed())
         path = onboard.create("simple", 180)
@@ -87,9 +94,9 @@ class Steps(Base):
             self.discover.return_value = [("1-3", "/n", "Access available")]
             dialog.check()
             self.assertTrue(dialog.allow.isHidden())
-        self.assertEqual(dialog.theme.count(), len(onboard.THEMES))
+        self.assertEqual(dialog.theme.count(), len(onboard.STARTERS))
         dialog.turn.setCurrentIndex(dialog.turn.findData(180))
-        self.assertEqual(dialog.theme.count(), len(onboard.THEMES))
+        self.assertEqual(dialog.theme.count(), len(onboard.STARTERS))
         self.assertFalse(dialog.preview.pixmap().isNull())
         dialog.heat.setCurrentIndex(1)
         self.control.side_effect = ValueError("no bus")

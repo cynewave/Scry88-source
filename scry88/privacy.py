@@ -9,7 +9,7 @@ from copy import deepcopy
 
 from PIL import Image
 
-from . import devices, lock, orient, render, styles, theme
+from . import clockface, devices, lock, orient, render, styles, theme
 
 SHOW = ("widgets", "clock", "off")  # From the most to the least shown
 LOCK_SHOW = ("rules", *SHOW)
@@ -131,6 +131,7 @@ def layout(rotation, shell=None):
             accent="#7fdcd2", opacity=1, background_opacity=0,
         )],
     )
+    doc["widgets"][0].settings = clockface.load()
     if shell:
         place, doc["widgets"][0].area = beside(shell, (width, height))
         doc["widgets"].append({k: v for k, v in shell.items() if k not in ("paper", "paper_crop", "group", "linked", "uses")} | place)
@@ -209,11 +210,16 @@ class Keeper:
         self.watcher = watcher
         self.lock = None
         self.stamp = None
+        self.face_stamp = None
         self.next = 0
         self.policy = dict(DEFAULTS)
         self.read()
 
     def read(self):
+        try:
+            self.face_stamp = clockface.path().stat().st_mtime_ns
+        except OSError:
+            self.face_stamp = None
         try:
             info = path().stat()
             stamp = info.st_mtime_ns, info.st_ino, info.st_size

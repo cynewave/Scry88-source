@@ -66,8 +66,8 @@ class Pages(Base):
 
     def test_rules_survive_scrolling_other_changes_and_reopening(self):
         from scry88.qt import C, G, W
-        self.assertLess(self.page.privacy.locked.findData("rules"), 0, "Only offered to those who chose it before")
-        privacy.change(locked=True, lock_show="rules")
+        self.assertGreaterEqual(self.page.privacy.locked.findData("rules"), 0)
+        self.pick("rules")
         self.page.show_privacy()
         for box in (self.page.privacy.locked, self.page.privacy.show_what):
             pt = C.QPointF(5, 5)
@@ -144,6 +144,35 @@ class Pages(Base):
             self.assertIn(words, text)
         self.assertEqual(manager.describe(base | {"private": ""})[0], "Panel live")
         self.assertIn("private", manager.describe(base | dict(state="sleeping", detail="private"))[2])
+
+    def test_clock_choices_and_search(self):
+        from scry88 import clockface, clockbox, findsetting, render
+        self.assertTrue(any("privacy" in name.lower() for name, _, _ in findsetting.entries(self.page)))
+        dlg = clockbox.ClockOptions(self.page)
+        for mode in clockface.NAMES:
+            dlg.mode.setCurrentText(mode)
+            dlg.orientation.setCurrentIndex(1)
+            dlg.orientation.setCurrentIndex(0)
+            self.assertFalse(dlg.preview.pixmap().isNull())
+        dlg.sliders["scale"].setValue(80)
+        dlg.accept()
+        self.assertEqual(clockface.load()["scale"], 80)
+        for mode in clockface.NAMES:
+            clockface.save(dict(clockface.DEFAULT, mode=mode))
+            for rotation in (0, 90, 180, 270):
+                doc = privacy.layout(rotation)
+                self.assertEqual(doc["widgets"][0].settings["mode"], mode)
+                image = render.render(doc, dict(time="10:09 PM", date="Wed 30 Sep"))
+                self.assertEqual(image.size, theme.validate(doc))
+        clockface.path().write_text("{}")
+        self.assertEqual(clockface.load(), clockface.DEFAULT)
+
+    def test_lock_preview_visibility(self):
+        only = dict(source="time", visible=dict(when="locked"))
+        hide = dict(source="date", visible=dict(when="locked", invert=True))
+        doc = dict(widgets=[only, hide, dict(source="terminal")])
+        self.assertEqual(shield.Preview.visibility(doc, True, False)["widgets"], [dict(source="time")])
+        self.assertEqual(shield.Preview.visibility(doc, False, False)["widgets"], [dict(source="date")])
 
     def test_preview(self):
         for angle in (0, 90, 180, 270):

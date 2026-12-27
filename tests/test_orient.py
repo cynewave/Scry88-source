@@ -31,8 +31,15 @@ def boxes(doc):
 class Turning(unittest.TestCase):
     def test_built_in_themes(self):
         files = {p.stem for p in onboard.TEMPLATES.glob("*.yaml")}
-        self.assertEqual(files, set(onboard.THEMES))
-        self.assertEqual(len(files), 10)
+        self.assertEqual(files, set(onboard.STARTERS))
+        self.assertEqual(len(files), 13)
+        for name in onboard.SCENES:
+            for rotation in (0, 90, 180, 270):
+                doc = onboard.starting_layout(name, rotation)
+                self.assertEqual(doc["rotation"], rotation)
+                self.assertEqual(grid.overlaps(doc["widgets"]), 0)
+                with library.Image.open(onboard.artwork(name, rotation)) as image:
+                    self.assertEqual(image.size, theme.validate(doc))
         for name in files:
             with self.subTest(name):
                 doc = theme.read(onboard.TEMPLATES / (name + ".yaml"))
@@ -156,11 +163,29 @@ class Desk(unittest.TestCase):
         self.assertEqual(self.e.wall.size, (480, 1920))
         self.assertEqual(self.e.crop, media.Crop(2, 0.2, 0.3))
 
+    def test_paired_art_in_gallery(self):
+        for angle in (90, 180):
+            self.e.turn(angle)
+            gallery = library.ThemeManager(self.e)
+            self.addCleanup(gallery.deleteLater)
+            for name in onboard.SCENES:
+                gallery.search.setText(name)
+                self.assertEqual(gallery.fitted, onboard.starting_layout(name, angle))
+                self.assertEqual(Path(gallery.binding()[0]), onboard.artwork(name, angle))
+                self.assertIsNotNone(gallery.art(gallery.path))
+            gallery.apply()
+            self.assertEqual(self.e.source.path, onboard.artwork(name, angle))
+            other = 0 if angle == 90 else 90
+            self.e.turn(other)
+            self.assertEqual(self.e.source.path, onboard.artwork(name, other))
+            self.e.undo()
+            self.assertEqual(self.e.source.path, onboard.artwork(name, angle))
+
     def test_themes_follow_the_dashboard(self):
         self.e.turn(180)
         page = library.ThemeManager(self.e)
         self.addCleanup(page.deleteLater)
-        self.assertEqual(len(page.names), len(onboard.THEMES))
+        self.assertEqual(len(page.names), len(onboard.STARTERS))
         page.search.setText("neon")
         self.assertIn("portrait", page.info.text())
         page.apply()

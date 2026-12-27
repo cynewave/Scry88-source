@@ -130,6 +130,8 @@ class Manager(W.QWidget):
         page.addLayout(top)
         top.addWidget(ui.label("Panel", "page"))
         top.addStretch()
+        from . import findsetting
+        top.addWidget(findsetting.button(self))
         if workspace:
             button(top, "Setup…", workspace.setup)
 

@@ -1,6 +1,6 @@
 """Scry88 display designer and renderer."""
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 # Filled in by packaging/build.py. Empty when run from the source folder.
 REVISION = ""
 

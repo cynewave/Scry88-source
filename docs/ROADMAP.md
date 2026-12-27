@@ -2,7 +2,11 @@
 
 Scry88 is a local Linux dashboard designer for small USB displays. It works offline, runs as a normal user and needs no account.
 
-## Next
+## Version 1.0.1 complete
+
+The planned work for this release is finished. The ideas below are optional and have no scheduled release.
+
+## Future testing and ideas
 
 - Confirm sleep, wake and reconnecting on more computers
 - Test more firmware versions and distributions
@@ -10,7 +14,7 @@ Scry88 is a local Linux dashboard designer for small USB displays. It works offl
 - Two real panels at once
 - Pump and coolant readings
 
-## Later
+## Other possibilities
 
 - More panel models. Each needs an owner who can test it. See [Display models](adapters.md)
 - A reviewed gallery of shared themes. The app will keep working without it

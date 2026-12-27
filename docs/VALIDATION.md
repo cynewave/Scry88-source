@@ -1,5 +1,12 @@
 # What has been tested
 
+
+## 1.0.1
+
+All 679 tests passed across five isolated groups on the development PC. The new tests check the starter wallpaper binding, both orientations in the gallery and restoring the wallpaper with Undo. Physical sleep, unplug and overnight tests were not repeated on this version.
+
+## Previous versions
+
 Results for version 1.0.0 and the 0.9 builds before it, December 2026. One 480 × 1920 panel (USB ID 1cbe:a088, firmware lianli88_0001_0018) on Ubuntu 26.10 with KDE Wayland.
 
 | Check | Result |

@@ -976,7 +976,7 @@ class Runner:
         if transition and self.page and self.output:
             self.page.last = None
         rules = self.rules
-        shade = (rules["show"], rules["media"], rules["backdrop"], rules["terminal"]) if self.hidden and not self.safe else None
+        shade = (rules["show"], rules["media"], rules["backdrop"], rules["terminal"], getattr(self.keeper, "face_stamp", None)) if self.hidden and not self.safe else None
         opened = self.name != target or shade != self.veil
         fade = None
         if opened:

@@ -1,6 +1,8 @@
 """Privacy and screen care on the Panel page, and the privacy preview."""
 
-from . import alerts, lock, privacy, profile, render, runtime, ui
+import time
+
+from . import alerts, context, lock, privacy, profile, render, runtime, ui
 from .manager import title
 from .qt import C, W, pixmap
 from .showing import idle_known
@@ -12,14 +14,11 @@ SHOW = {
 }
 LOCKED = {
     "keep": "Keep displaying",
+    "rules": "Follow widget settings",
     "widgets": "Hide private widgets",
     "clock": "Show only the date and time",
     "off": "Turn the panel off",
 }
-
-
-# No longer offered: it is Hide private widgets with the pictures box checked. Kept for those who chose it.
-OLDER = "Follow widget settings"
 
 
 class Settings(W.QWidget):
@@ -89,7 +88,7 @@ class Privacy(Settings):
             self.locked.addItem(text, key)
         self.locked.activated.connect(self.locking)
         self.show_what = PrivacyChoice()
-        self.show_what.setAccessibleName("While hidden now, show")
+        self.show_what.setAccessibleName("When hidden manually")
         for key, text in SHOW.items():
             self.show_what.addItem(text, key)
         self.show_what.activated.connect(lambda _: self.set(show=self.show_what.currentData()))
@@ -103,17 +102,25 @@ class Privacy(Settings):
         self.backdrop.clicked.connect(lambda on: self.set(backdrop=on))
         self.line(ui.label("When my computer locks"), self.locked)
         self.line(self.terminal)
-        self.line(self.now, ui.label("and show"), self.show_what)
+        self.line(ui.label("Manual privacy"), self.now)
+        self.line(ui.label("When hidden manually"), self.show_what)
+        self.shared = ui.label("Shared display options", "section")
+        self.line(self.shared)
         self.line(self.media)
         self.line(self.backdrop)
         self.note = ui.label("", "hint")
         self.note.setTextFormat(C.Qt.TextFormat.PlainText)
         self.note.setWordWrap(True)
         self.layout().addWidget(self.note)
+        from .clockbox import ClockOptions
+        clock = W.QPushButton("Customize clock…")
+        clock.clicked.connect(lambda: ClockOptions(self).exec())
         if preview:
-            button = W.QPushButton("Preview…")
+            button = W.QPushButton("Preview privacy…")
             button.clicked.connect(lambda: page.attempt(preview))
-            self.line(button)
+            self.line(button, clock)
+        else:
+            self.line(clock)
 
     def locking(self, *_):
         choice = self.locked.currentData()
@@ -130,16 +137,12 @@ class Privacy(Settings):
         self.filling = True
         self.now.setChecked(policy["now"])
         choice = policy["lock_show"] or policy["show"] if policy["locked"] else "keep"
-        older = self.locked.findData("rules")
-        if choice == "rules" and older < 0:
-            self.locked.addItem(OLDER, "rules")
-        elif choice != "rules" and older >= 0:
-            self.locked.removeItem(older)
         self.locked.setCurrentIndex(self.locked.findData(choice))
         self.show_what.setCurrentIndex(self.show_what.findData(policy["show"]))
         self.backdrop.setChecked(policy["backdrop"])
         # Only what makes a difference with the choices above.
         self.backdrop.setVisible("clock" in (policy["show"], choice))
+        self.shared.setVisible(any(k in ("clock", "widgets") for k in (policy["show"], choice)))
         self.terminal.setChecked(policy["terminal"])
         self.media.setChecked(policy["media"])
         self.media.setVisible("widgets" in (policy["show"], choice))
@@ -248,6 +251,9 @@ class Preview(W.QDialog):
         self.resize(ui.px(900), ui.px(560))
         self.plan = profile.Playlist(file)
         self.sensors = render.Sensors()
+        self.inputs = context.Inputs()
+        self.finished.connect(lambda *_: self.inputs.close())
+        self.destroyed.connect(lambda *_, inputs=self.inputs: inputs.close())
         box = W.QVBoxLayout(self)
         line = W.QHBoxLayout()
         box.addLayout(line)
@@ -278,11 +284,15 @@ class Preview(W.QDialog):
             picture.setSizePolicy(W.QSizePolicy.Policy.Ignored, W.QSizePolicy.Policy.Ignored)
             box.addWidget(picture, 1)
             self.pictures.append(picture)
+        box.addWidget(ui.label("Simulated lock with current readings. Media is silent.", "hint"))
+        refresh = W.QPushButton("Refresh readings")
+        refresh.clicked.connect(self.draw)
         self.words = ui.label("", "hint")
         self.words.setWordWrap(True)
         box.addWidget(self.words)
         line = W.QHBoxLayout()
         box.addLayout(line)
+        line.addWidget(refresh)
         line.addStretch()
         close = W.QPushButton("Close")
         close.clicked.connect(self.accept)
@@ -293,11 +303,10 @@ class Preview(W.QDialog):
     def picture(self, file, doc, wallpaper, banner):
         page = runtime.Page(file, doc, wallpaper=wallpaper)
         try:
-            # Nothing decides conditions here, so show every widget that may appear.
-            page.switches, page.off = {}, frozenset()
-            page.pick()
+            # Lock rules have already been evaluated for the chosen simulation.
+            page.inputs = self.inputs
             page.sync()
-            image = page.frame(self.sensors, 0).copy()
+            image = page.frame(self.sensors, time.monotonic()).copy()
         finally:
             page.close()
         if banner:
@@ -305,28 +314,54 @@ class Preview(W.QDialog):
             image.paste(strip, (12, 12), strip)
         return image.convert("RGB")
 
+    @staticmethod
+    def visibility(doc, locked, terminal):
+        def allowed(w):
+            if w["source"] == "terminal":
+                return terminal
+            rule = w.get("visible", {})
+            return rule.get("when") != "locked" or locked != rule.get("invert", False)
+        widgets = []
+        for w in doc["widgets"]:
+            if allowed(w):
+                if w.get("visible", {}).get("when") == "locked":
+                    w = {k: v for k, v in w.items() if k != "visible"}
+                widgets.append(w)
+        return dict(doc, widgets=widgets)
+
     def draw(self, *_):
         policy = privacy.load()
         locked = self.moment.currentData() == "locked"
         self.heading.setText(self.moment.currentText())
         self.pictures[1].setAccessibleName(self.moment.currentText())
+        manual = policy["show"]
         if not locked:
             policy["terminal"] = False  # Hiding by hand always hides it
         if locked and policy["locked"]:
             policy["show"] = policy["lock_show"] or policy["show"]
         file, doc = self.plan.docs[self.choice.currentData()]
         banner = ("critical", "Your alert's name", "Now 96°C", 0) if self.alert.isChecked() else None
-        normal = self.picture(file, doc, True, banner)
-        if locked and not policy["locked"]:
-            self.images = [normal, normal]
-            self.words.setText("Your dashboard keeps showing" + (", with a terminal you share." if policy["terminal"] else ". Only the terminal is hidden."))
+        self.inputs.alert = bool(banner)
+        self.inputs.need([w["visible"] for w in doc["widgets"]
+                          if "visible" in w and w["visible"]["when"] != "locked"])
+        normal_doc = self.visibility(doc, False, True)
+        normal = self.picture(file, normal_doc, True, banner)
+        if locked and policy["now"]:
+            policy["terminal"] = False
+            policy["show"] = max(policy["show"], manual, key=privacy.LOCK_SHOW.index)
+        if locked and not policy["locked"] and not policy["now"]:
+            doc = self.visibility(doc, True, policy["terminal"])
+            self.images = [normal, normal if doc == normal_doc else self.picture(file, doc, True, banner)]
+            self.words.setText("Dashboard visibility rules apply. " + (
+                "A shared terminal can appear." if policy["terminal"] else "The terminal is hidden."))
             self.fit()
             return
         if policy["show"] == "off":
             hidden = privacy.black(doc["rotation"])
         else:
             hidden = self.picture(
-                file, privacy.view(doc, policy), privacy.wallpaper(policy), privacy.banner(banner)
+                file, self.visibility(privacy.view(doc, policy), locked, policy["terminal"]),
+                privacy.wallpaper(policy), privacy.banner(banner)
             )
         self.images = [normal, hidden]
         gone = [

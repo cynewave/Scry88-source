@@ -116,7 +116,11 @@ class Wizard(W.QDialog):
         self.note.setMinimumHeight(44)
         left.addWidget(self.note)
         self.tabs = W.QTabWidget()
-        body.addWidget(self.tabs, 5)
+        from . import findsetting
+        options = W.QVBoxLayout()
+        body.addLayout(options, 5)
+        options.addWidget(findsetting.button(self, self.tabs))
+        options.addWidget(self.tabs, 1)
 
         def tab(name):
             page = W.QWidget()

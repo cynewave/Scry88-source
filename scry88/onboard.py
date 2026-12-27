@@ -4,6 +4,7 @@ Nothing here runs without a request. Existing layouts, profiles and services tha
 Scry88 did not write are never replaced."""
 
 import importlib.util
+from functools import lru_cache
 import platform
 import shutil
 import subprocess
@@ -33,6 +34,39 @@ THEMES = {
     "retro": "Retro",
     "detailed": "Detailed, 16 widgets",
 }
+SCENES = {"breakwater": "Breakwater", "stillwater": "Stillwater", "meridian": "Meridian"}
+STARTERS = THEMES | SCENES
+
+
+def starting_layout(name, rotation):
+    if name not in STARTERS:
+        raise ValueError("Unknown starting theme")
+    return orient.turn(theme.read(TEMPLATES / (name + ".yaml")), rotation)
+
+
+def artwork(name, rotation):
+    if name in SCENES:
+        side = "landscape" if orient.landscape(rotation) else "portrait"
+        return TEMPLATES / f"{name}-{side}.jpg"
+
+
+@lru_cache(maxsize=6)
+def preview_art(name, wide):
+    """Decode packaged stills through the normal sandbox, once per gallery size."""
+    from . import media
+
+    path = artwork(name, 90 if wide else 0)
+    if path:
+        try:
+            source = media.Background(path, box=(640, 160) if wide else (160, 640), still_only=True)
+        except (OSError, ValueError):
+            return None
+        try:
+            return source.frame.copy()
+        finally:
+            source.close()
+
+
 # A fixed script. The rule itself arrives on standard input.
 GRANT = f"""set -e
 umask 022
@@ -136,16 +170,19 @@ def create(name, rotation, brightness=70):
     dest = dashboard()
     if dest.exists():
         return dest
-    if name not in THEMES:
-        raise ValueError("Unknown starting theme")
-    doc = orient.turn(theme.read(TEMPLATES / (name + ".yaml")), rotation)
+    doc = starting_layout(name, rotation)
     dest.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     layout = dest.with_name("dashboard.yaml")
     n = 1
     while layout.exists():
         n += 1
         layout = dest.with_name(f"dashboard-{n}.yaml")
-    theme.write(layout, doc)
+    wall = artwork(name, rotation)
+    if wall:
+        from . import clips, media
+        clips.save_all(layout, doc, {}, wall, media.Crop())
+    else:
+        theme.write(layout, doc)
     theme.write_yaml(
         dest,
         {

@@ -164,6 +164,8 @@ def actions(e):
         ("Build a custom widget…", e.create_widget, "Ctrl+N", None),
         ("Open widget file…", e.import_widget, None, None),
         ("Save widget file…", e.export_widget, None, None),
+        ("Copy widgets", e.copy_widgets, "Ctrl+C", None),
+        ("Paste widgets", e.paste_widgets, "Ctrl+V", None),
         ("Duplicate", e.duplicate, "Ctrl+D", "copy"),
         ("Remove", e.remove, None, "trash"),
         ("Zoom in", lambda: e.zoom_by(1.25), "Ctrl+=", "plus"),

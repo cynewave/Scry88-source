@@ -1,5 +1,7 @@
 # Local development packages
 
+For distribution-specific commands, see [Install and use Scry88](../docs/INSTALL.md).
+
 Build from the repository root as an ordinary user. Each target stages a private Python tree under /usr/lib/scry88, a /usr/bin/scry88 launcher, a desktop entry, icon, examples and documentation. Packages also install the USB access rule and the background service. A short post-install step applies the rule to a connected panel. The service stays off until you turn it on in setup. Package installation needs distro dependencies.
 
 | Build command | Output | Build tools |

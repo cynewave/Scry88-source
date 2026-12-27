@@ -1,6 +1,6 @@
 # Compatibility
 
-This promise starts with version 1.0. Until then, files may still change, though every file made so far opens.
+These compatibility commitments apply to Scry88 1.x.
 
 ## Contracts
 

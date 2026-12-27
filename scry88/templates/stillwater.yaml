@@ -1,0 +1,116 @@
+version: 1
+rotation: 90
+background: '#f8edd0'
+widgets:
+- source: datetime
+  label: ''
+  accent: '#a13122'
+  x: 44
+  y: 104
+  width: 438
+  height: 272
+  opacity: 1
+  background_opacity: 0.89
+  style:
+    kind: value
+    font: Serif
+    align: center
+    foreground: '#122843'
+    track: '#d3c3a3'
+    fill: '#f8edd0'
+    border: 1
+    border_opacity: 38
+    outline: '#a13122'
+    radius: 5
+    padding: 22
+    stroke: 6
+    weight: regular
+  other:
+    x: 28
+    y: 54
+    width: 424
+    height: 248
+- source: cpu
+  label: Processor
+  accent: '#a13122'
+  x: 1510
+  y: 32
+  width: 372
+  height: 130
+  opacity: 1
+  background_opacity: 0.89
+  style:
+    kind: bar
+    font: Serif
+    align: left
+    foreground: '#122843'
+    track: '#d3c3a3'
+    fill: '#f8edd0'
+    border: 1
+    border_opacity: 38
+    outline: '#a13122'
+    radius: 5
+    padding: 22
+    stroke: 6
+    weight: regular
+  other:
+    x: 32
+    y: 1408
+    width: 416
+    height: 141
+- source: memory
+  label: Memory
+  accent: '#a13122'
+  x: 1510
+  y: 174
+  width: 372
+  height: 130
+  opacity: 1
+  background_opacity: 0.89
+  style:
+    kind: bar
+    font: Serif
+    align: left
+    foreground: '#122843'
+    track: '#d3c3a3'
+    fill: '#f8edd0'
+    border: 1
+    border_opacity: 38
+    outline: '#a13122'
+    radius: 5
+    padding: 22
+    stroke: 6
+    weight: regular
+  other:
+    x: 32
+    y: 1561
+    width: 416
+    height: 141
+- source: disk
+  label: Storage
+  accent: '#a13122'
+  x: 1510
+  y: 316
+  width: 372
+  height: 130
+  opacity: 1
+  background_opacity: 0.89
+  style:
+    kind: bar
+    font: Serif
+    align: left
+    foreground: '#122843'
+    track: '#d3c3a3'
+    fill: '#f8edd0'
+    border: 1
+    border_opacity: 38
+    outline: '#a13122'
+    radius: 5
+    padding: 22
+    stroke: 6
+    weight: regular
+  other:
+    x: 32
+    y: 1714
+    width: 416
+    height: 141

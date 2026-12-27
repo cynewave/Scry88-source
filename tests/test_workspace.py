@@ -44,6 +44,36 @@ class Workspace(unittest.TestCase):
         self.e.original = self.e.snapshot()
         self.e.close()
 
+    def test_widget_clipboard_and_saved_style(self):
+        from scry88 import looks, matching, findsetting, wizard
+        e = self.e
+        e.select({0, 1})
+        e.group()
+        n = len(e.tiles)
+        e.copy_widgets()
+        old = e.selected()[0]["group"]
+        e.paste_widgets()
+        self.assertEqual(len(e.tiles), n + 2)
+        self.assertEqual(len(e.selected()), 2)
+        self.assertNotEqual(e.selected()[0]["group"], old)
+        e.undo()
+        self.assertEqual(len(e.tiles), n)
+        e.select(0)
+        e.ungroup()
+        e.select(0)
+        look = matching.style_of(e.selected()[0]) | {"uses": {}}
+        looks.save({"Ocean": look})
+        self.assertEqual(looks.load()["Ocean"], look)
+        e.select(1)
+        before = e.snapshot()
+        with patch.object(d.W.QInputDialog, "getItem", return_value=("Ocean", True)):
+            looks.manage(e, "Apply")
+        self.assertEqual(e.selected()[0]["accent"], look["accent"])
+        self.assertEqual(e.selected()[0]["source"], before[0]["widgets"][1]["source"])
+        dlg = wizard.Wizard(e, e.selected()[0])
+        self.assertTrue(any("font" in name.lower() for name, _, _ in findsetting.entries(dlg, dlg.tabs)))
+        dlg.reject()
+
     def test_grip(self):
         e = self.e
         e.select({0, 1})

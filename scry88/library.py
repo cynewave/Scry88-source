@@ -58,13 +58,12 @@ def remove_copy(path):
     media.save_binding(path, None, media.Crop())
 
 
-def thumbnail(doc, values, box=(500, 264)):
+def thumbnail(doc, values, box=(500, 264), art=None):
     """Composite one layer at a time onto a preview-sized canvas."""
     width, height = theme.validate(doc)
     scale = min(box[0] / width, box[1] / height)
-    image = Image.new(
-        "RGB", (round(width * scale), round(height * scale)), doc["background"]
-    )
+    canvas = round(width * scale), round(height * scale)
+    image = art.resize(canvas) if art else Image.new("RGB", canvas, doc["background"])
     for w in doc["widgets"]:
         if w.get("hidden"):
             continue
@@ -215,8 +214,16 @@ class ThemeManager(W.QDialog):
 
     def oriented(self, path):
         """The stored theme, and the same theme to match the open dashboard."""
+        rotation = self.editor.doc["rotation"]
+        if path.parent == TEMPLATES and path.stem in onboard.SCENES:
+            doc = onboard.starting_layout(path.stem, rotation)
+            return doc, deepcopy(doc)
         doc = theme.read(path)
-        return doc, orient.turn(doc, self.editor.doc["rotation"])
+        return doc, orient.turn(doc, rotation)
+
+    def art(self, path):
+        if path.parent == TEMPLATES and path.stem in onboard.SCENES:
+            return onboard.preview_art(path.stem, self.wide)
 
     def load_picture(self):
         """One picture per pass keeps the window responsive."""
@@ -225,7 +232,8 @@ class ThemeManager(W.QDialog):
             return
         index = self.waiting.pop(0)
         try:
-            image = thumbnail(self.oriented(self.paths[index])[1], self.values())
+            path = self.paths[index]
+            image = thumbnail(self.oriented(path)[1], self.values(), art=self.art(path))
         except ERRORS:
             return
         picture = framed(image, CARDS[self.wide])
@@ -261,7 +269,7 @@ class ThemeManager(W.QDialog):
         self.list.clear()
         self.paths = []
         self.names = []
-        order = list(onboard.THEMES)
+        order = list(onboard.STARTERS)
         blank = Image.new("RGB", (2, 2), "#0b1018")
         for root in (TEMPLATES, directory()):
             built_in = root == TEMPLATES
@@ -280,7 +288,7 @@ class ThemeManager(W.QDialog):
                     continue
                 name = path.stem
                 if built_in:
-                    name = onboard.THEMES.get(name, name)
+                    name = onboard.STARTERS.get(name, name)
                 self.paths.append(path)
                 self.names.append(name)
                 item = W.QListWidgetItem(G.QIcon(framed(blank, size)), name)
@@ -318,7 +326,7 @@ class ThemeManager(W.QDialog):
         if self.path:
             try:
                 doc, fitted = self.oriented(self.path)
-                image = thumbnail(fitted, self.values(), (352, self.tallest()))
+                image = thumbnail(fitted, self.values(), (352, self.tallest()), self.art(self.path))
                 self.preview.setPixmap(pixmap(image))
                 visible = sum(not w.get("hidden") for w in doc["widgets"])
                 self.info.setText(
@@ -345,6 +353,8 @@ class ThemeManager(W.QDialog):
             self.display(self.list.currentRow())
 
     def binding(self):
+        if self.path.parent == TEMPLATES and self.path.stem in onboard.SCENES:
+            return str(onboard.artwork(self.path.stem, self.fitted["rotation"])), media.Crop()
         return (
             media.load_binding(self.path)
             if self.path.parent == directory()

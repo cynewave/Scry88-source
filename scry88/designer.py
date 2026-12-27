@@ -241,6 +241,7 @@ class Editor(W.QMainWindow):
         self.canvas = grid.load()
         self.original = None
         self.copied = None
+        self.widget_clipboard = None
         panels.assemble(self)
         self.list.itemSelectionChanged.connect(self.list_changed)
         self.scene.selectionChanged.connect(self.scene_changed)
@@ -397,14 +398,26 @@ class Editor(W.QMainWindow):
             return
         before = self.snapshot()
         doc, fresh = orient.pair(self.doc, rotation)
+        source = self.source
         crop = self.crop
         if orient.landscape(rotation) != orient.landscape(self.doc["rotation"]):
             if "other" in doc:
                 crop = media.Crop(**doc["other"])
             if self.source:
+                from . import onboard
+                for name in onboard.SCENES:
+                    if self.source.path == onboard.artwork(name, self.doc["rotation"]):
+                        try:
+                            source = media.Background(onboard.artwork(name, rotation), still_only=True)
+                        except (OSError, ValueError) as exc:
+                            self.statusBar().showMessage(f"Could not switch wallpaper. {exc}")
+                            return
+                        if "other" not in doc:
+                            crop = media.Crop()
+                        break
                 doc["other"] = dict(zoom=self.crop.zoom, x=self.crop.x, y=self.crop.y)
         crowded = grid.overlaps(self.doc["widgets"])
-        self.replace_layout(doc, self.source, crop, set(self.rows))
+        self.replace_layout(doc, source, crop, set(self.rows))
         # Widgets added since then go where there is room, beside the ones already arranged.
         if fresh and len(fresh) < len(doc["widgets"]):
             for w in fresh:
@@ -998,6 +1011,7 @@ class Editor(W.QMainWindow):
         for swatch in self.swatches:
             swatch.setEnabled(self.editable())
         self.show_state()
+        self.actions_by_name["Copy widgets"].setEnabled(self.editable())
         self.actions_by_name["Remove"].setEnabled(self.editable())
         self.actions_by_name["Duplicate"].setEnabled(
             self.editable()
@@ -1635,11 +1649,34 @@ class Editor(W.QMainWindow):
     def duplicate(self):
         if not self.editable():
             return
-        n = len(self.tiles)
-        if not self.room(self.selected()):
+        self.insert_copies(deepcopy(self.selected()))
+
+    def copy_widgets(self):
+        if self.editable():
+            self.widget_clipboard = self.doc["rotation"], deepcopy(self.selected()), self.layout_path
+            self.statusBar().showMessage("Widgets copied in this designer. Ctrl+V pastes a new selection.")
+
+    def paste_widgets(self):
+        if not self.widget_clipboard:
+            self.statusBar().showMessage("Copy widgets with Ctrl+C first.")
             return
+        rotation, widgets, source = self.widget_clipboard
+        if source != self.layout_path and any("clip" in w or "paper" in w for w in widgets):
+            self.statusBar().showMessage("Paste media into the original dashboard to keep its local files.")
+            return
+        copies = deepcopy(widgets)
+        for w in copies:
+            w.pop("linked", None)
+            if source != self.layout_path:
+                w.pop("uses", None)
+        if orient.landscape(rotation) != orient.landscape(self.doc["rotation"]):
+            doc = dict(rotation=rotation, widgets=copies)
+            copies = orient.turn(doc, self.doc["rotation"])["widgets"]
+        self.insert_copies(copies)
+
+    def insert_copies(self, copies):
+        n = len(self.tiles)
         before = self.snapshot()
-        copies = deepcopy(self.selected())
         dx, dy = self.bounds(copies, 20, 20)
         ids = self.free_groups()
         remap = {}
@@ -1651,8 +1688,17 @@ class Editor(W.QMainWindow):
             if "group" in w:
                 g = w["group"]
                 if g not in remap:
-                    remap[g] = next(ids)
+                    remap[g] = next(ids, None)
+                    if remap[g] is None:
+                        self.statusBar().showMessage("No more widget groups available. Ungroup a selection first.")
+                        return
                 w["group"] = remap[g]
+        try:
+            if not self.room(copies):
+                return
+        except ValueError as exc:
+            self.statusBar().showMessage(str(exc))
+            return
         self.doc["widgets"].extend(copies)
         self.apply_layers(before, set(range(n, n + len(copies))))
 

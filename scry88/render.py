@@ -4,7 +4,7 @@ from functools import lru_cache
 
 from PIL import Image, ImageChops, ImageColor, ImageDraw, ImageFilter, ImageOps
 
-from . import boards, media, music, styles, terminal, units
+from . import clockface, boards, media, music, styles, terminal, units
 from .sensors import Sensors as Sensors
 from .theme import validate
 from .typefaces import font, inherit, key as font_key
@@ -13,6 +13,7 @@ from .typefaces import font, inherit, key as font_key
 class PrivacyClock(dict):
     """The built-in private screen, kept apart from date and time widgets people make."""
 
+    settings = clockface.DEFAULT
     over = False  # Drawn over the wallpaper instead of its own backdrop
     area = None  # Where the text goes (x, y, width, height) when a terminal needs the rest
 
@@ -46,28 +47,41 @@ def _privacy_clock(w, values):
     left_edge, top_edge, width, height = w.area or (0, 0, w["width"], w["height"])
     shown, day = units.together(w, values)
     shown, _, half = str(shown).partition(" ")
-    room = width * 0.84
-    size = min(300, height)
-    while size > 40:
-        face, small = font(size, "Sans", "regular"), font(max(10, size // 4), "Sans", "bold")
+    settings = w.settings
+    mode = settings["mode"]
+    family = {"Digital": "Mono", "Luxury watch": "Serif"}.get(mode, "Sans")
+    if mode == "Custom font" and settings["face"]:
+        family = font_key(dict(source="datetime", typeface=settings["face"]))
+    mask = Image.new("L", (w["width"], w["height"]))
+    accent = settings["accent"]
+    ink = Image.new("RGB", mask.size, "#fbf8ee" if w.over and settings == clockface.DEFAULT else accent)
+    if mode in ("Analog", "Luxury watch"):
+        area = left_edge, top_edge, width, height
+        left_edge, top_edge, width, height = clockface.dial(mask, ink, area, shown, settings)
+    room = width * 0.84 * settings["scale"] / 100
+    size = min(300, int(height * .82)) * settings["scale"] // 100
+    while True:
+        face, small = font(size, family, "regular"), font(max(10, size // 4), "Sans", "bold")
         gap = size // 9 if half else 0
         (left, right), (start, end) = _ink(face, shown), _ink(small, half) if half else (0, 0)
         total = right - left + gap + end - start
-        if total <= room:
+        if size <= 8 or (total <= room and face.getbbox(shown)[3] - face.getbbox(shown)[1] <= height * .61):
             break
-        size -= 4
+        size = max(8, size - 4)
     _, top, _, bottom = face.getbbox(shown)
     tall = bottom - top
-    second = max(24, round(size * (0.2 if width > height else 0.28)))
-    date = font(second, "Sans", "bold")
+    second = max(10, round(size * (0.2 if width > height else 0.28)))
+    date_family = family if mode == "Custom font" else "Sans"
+    date = font(second, date_family, "bold")
+    while second > 8 and date.getlength(day) + (len(day)*second*.16 if day.isascii() else 0) > width*.93:
+        second -= 1
+        date = font(second, date_family, "bold")
     # Joined scripts such as Arabic must not be pulled apart.
     track = round(second * 0.16) if day.isascii() else 0
     space = round(size * 0.2)
     block = (second + space if day else 0) + tall
     y = top_edge + (height - block) / 2
-    mask = Image.new("L", (w["width"], w["height"]))
     draw = ImageDraw.Draw(mask)
-    ink = Image.new("RGB", mask.size, "#fbf8ee" if w.over else w["accent"])
     if day:
         x = left_edge + ((width - sum(date.getlength(c) + track for c in day) + track) / 2 if track else width / 2)
         for part in day if track else (day,):
@@ -76,18 +90,25 @@ def _privacy_clock(w, values):
         y += second + space
     x = left_edge + (width - total) / 2
     draw.text((x - left, y - top), shown, font=face, fill=255)
-    # Ivory that cools towards the bottom of the digits.
-    digits = round(right - left) + gap // 2, max(1, round(tall))
-    ink.paste(ImageOps.colorize(Image.linear_gradient("L").resize(digits), "#fbf8ee", "#a9d8dc"), (round(x), round(y)))
+    # Keep the original gradient until a solid color is chosen.
+    digits = max(1, round(right - left) + gap // 2), max(1, round(tall))
+    color = settings["digits"]
+    bottom_color = "#a9d8dc" if mode == "Minimalist" and color == clockface.DEFAULT["digits"] else color
+    ramp = ImageOps.colorize(Image.linear_gradient("L").resize(digits), color, bottom_color)
+    ink.paste(ramp, (round(x), round(y)))
     if half:
         draw.text((x + right - left + gap - start, y + tall), half, font=small, fill=255, anchor="ls")
     if w.over:
         # Darken any picture a little, and more around the text, so it stays readable.
         soft = mask.resize((mask.width // 4, mask.height // 4)).filter(ImageFilter.GaussianBlur(size / 30))
         im = Image.new("RGBA", mask.size, "#03060c")
-        im.putalpha(soft.resize(mask.size, Image.Resampling.BICUBIC).point([min(205, 70 + n * 3) for n in range(256)]))
+        dim = round(settings["dim"] * 2.55)
+        alpha = [max(dim, min(205, 70 + n * 3) if n else 0) for n in range(256)]
+        im.putalpha(soft.resize(mask.size, Image.Resampling.BICUBIC).point(alpha))
     else:
         im = _backdrop(*mask.size).copy()
+        if settings["dim"]:
+            im = Image.blend(im, Image.new("RGBA", im.size, "black"), settings["dim"] / 100)
     ink.putalpha(mask)
     im.alpha_composite(ink)
     return im

@@ -1,0 +1,88 @@
+version: 1
+rotation: 90
+background: '#170e37'
+widgets:
+- source: datetime
+  label: ''
+  accent: '#47fcec'
+  x: 44
+  y: 112
+  width: 460
+  height: 256
+  opacity: 1
+  background_opacity: 0.82
+  style:
+    kind: value
+    font: Sans
+    align: center
+    foreground: '#fff4fe'
+    track: '#67426f'
+    fill: '#170e37'
+    border: 1
+    border_opacity: 38
+    outline: '#47fcec'
+    radius: 28
+    padding: 22
+    stroke: 11
+    weight: bold
+  other:
+    x: 28
+    y: 55
+    width: 424
+    height: 226
+- source: cpu
+  label: CPU
+  accent: '#ff84cf'
+  x: 1280
+  y: 96
+  width: 288
+  height: 288
+  opacity: 1
+  background_opacity: 0.82
+  style:
+    kind: gauge
+    font: Sans
+    align: center
+    foreground: '#fff4fe'
+    track: '#67426f'
+    fill: '#170e37'
+    border: 1
+    border_opacity: 38
+    outline: '#ff84cf'
+    radius: 28
+    padding: 22
+    stroke: 11
+    weight: bold
+  other:
+    x: 96
+    y: 1255
+    width: 288
+    height: 288
+- source: memory
+  label: RAM
+  accent: '#47fcec'
+  x: 1586
+  y: 96
+  width: 288
+  height: 288
+  opacity: 1
+  background_opacity: 0.82
+  style:
+    kind: gauge
+    font: Sans
+    align: center
+    foreground: '#fff4fe'
+    track: '#67426f'
+    fill: '#170e37'
+    border: 1
+    border_opacity: 38
+    outline: '#47fcec'
+    radius: 28
+    padding: 22
+    stroke: 11
+    weight: bold
+  other:
+    x: 96
+    y: 1559
+    width: 288
+    height: 288

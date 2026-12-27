@@ -7,7 +7,7 @@ from .qt import C, G, W
 
 MODES = {
     "free": ("Free", "Widgets go exactly where you drop them."),
-    "guides": ("Guides", "Widgets catch on the edges and centers of other widgets."),
+    "guides": ("Guides", "Snap to the panel center and widget edges or centers. Hold Alt to move freely."),
     "grid": ("Grid", "Widgets move and resize in even grid steps."),
 }
 STEPS = (8, 10, 16, 20, 24, 30, 40, 48, 60, 80, 96, 120, 160, 240)
