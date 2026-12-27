@@ -77,8 +77,10 @@ class Outdated(unittest.TestCase):
         self.addCleanup(argv.stop)
         self.fd = os.open(self.marker, os.O_CREAT | os.O_RDWR, 0o600)
         self.addCleanup(os.close, self.fd)
-        code = "import fcntl,os,sys,time;f=os.open(sys.argv[1],os.O_RDWR);fcntl.flock(f,fcntl.LOCK_EX);print('ready',flush=True);time.sleep(60)"
-        self.old = subprocess.Popen([sys.executable, "-c", code, str(self.marker), "scry88"], stdout=subprocess.PIPE)
+        # Stays until the test ends it, however slow this computer is.
+        code = "import fcntl,os,sys;f=os.open(sys.argv[1],os.O_RDWR);fcntl.flock(f,fcntl.LOCK_EX);print('ready',flush=True);sys.stdin.read()"
+        self.old = subprocess.Popen([sys.executable, "-c", code, str(self.marker), "scry88"], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+        self.addCleanup(self.old.stdin.close)
         self.addCleanup(self.old.stdout.close)
         self.addCleanup(self.old.wait)
         self.addCleanup(self.old.kill)
