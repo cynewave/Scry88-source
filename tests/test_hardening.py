@@ -104,16 +104,21 @@ class Numbers(Base):
 
 class Pictures(Base):
     def test_camera_details_do_not_stop_a_photo(self):
+        def shown(file):
+            picture = media.Background(file)
+            self.addCleanup(picture.close)
+            return picture.frame.size
+
         details = Image.Exif()
         details[271], details[274] = "Camera", 6
         details.get_ifd(0x8825)[1] = "N"
         for kind in ("jpg", "png", "webp"):
             file = self.root / f"photo.{kind}"
             Image.new("RGB", (400, 300), "red").save(file, exif=details)
-            self.assertEqual(media.Background(file).frame.size, (300, 400), kind)
+            self.assertEqual(shown(file), (300, 400), kind)
         first, second = Image.new("RGB", (400, 300), "red"), Image.new("RGB", (400, 300), "blue")
         first.save(self.root / "many.jpg", format="MPO", save_all=True, append_images=[second])
-        self.assertEqual(media.Background(self.root / "many.jpg").frame.size, (400, 300))
+        self.assertEqual(shown(self.root / "many.jpg"), (400, 300))
         Image.new("RGB", (40, 30)).save(self.root / "tiff.jpg", format="TIFF")
         with self.assertRaises(ValueError):
             media.Background(self.root / "tiff.jpg")

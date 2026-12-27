@@ -167,7 +167,9 @@ class Measuring(Base):
                 time.sleep(0.02)
             self.assertEqual(len(kids), 1, "Children of other threads count too")
             self.assertIn(child.pid, measure.helpers(os.getpid()))
-            self.assertEqual(measure.helpers(os.getpid(), skip=(child.pid,)), [])
+            # Other tests in this process may have children of their own.
+            others = measure.helpers(os.getpid(), skip=(child.pid,))
+            self.assertFalse({child.pid, *kids} & set(others))
             load = measure.Load()
             self.assertIsNone(load.read([child.pid], time.monotonic())["cpu"])
             time.sleep(0.5)
