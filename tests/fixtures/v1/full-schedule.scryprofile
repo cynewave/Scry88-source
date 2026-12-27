@@ -1,0 +1,15 @@
+version: 1
+pages:
+- layout: full-dashboard.yaml
+  seconds: 60
+brightness: 70
+transition: fade
+remap:
+  hw.old.0.temp1: cpu
+schedule:
+- layout: first-monitor.yaml
+  days:
+  - Mon
+  - Sun
+  start: '22:00'
+  end: 07:00

@@ -1,0 +1,23 @@
+[Desktop Entry]
+Type=Application
+Name=Scry88
+Comment=Design dashboards for mini-displays
+Exec=scry88 design
+Icon=scry88
+Terminal=false
+Categories=Utility;
+Keywords=Dashboard;Widget;Display;Wallpaper;
+StartupWMClass=scry88
+Actions=Playback;Manager;Console;
+
+[Desktop Action Playback]
+Name=Schedule
+Exec=scry88 playback
+
+[Desktop Action Manager]
+Name=Panel
+Exec=scry88 manager
+
+[Desktop Action Console]
+Name=Terminal
+Exec=scry88 terminal

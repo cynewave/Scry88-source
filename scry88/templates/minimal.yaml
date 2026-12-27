@@ -1,0 +1,140 @@
+version: 1
+rotation: 90
+background: '#0a0b0d'
+widgets:
+- source: time
+  label: ''
+  x: 6
+  y: 6
+  width: 468
+  height: 288
+  accent: '#a9b3c1'
+  opacity: 1
+  background_opacity: 0
+  style:
+    kind: value
+    weight: regular
+    foreground: '#f5f7fa'
+    radius: 0
+    track: '#2a2f37'
+    stroke: 4
+    padding: 24
+- source: date
+  label: ''
+  x: 6
+  y: 306
+  width: 468
+  height: 108
+  accent: '#a9b3c1'
+  opacity: 1
+  background_opacity: 0
+  style:
+    kind: value
+    weight: regular
+    foreground: '#a9b3c1'
+    radius: 0
+    track: '#2a2f37'
+    stroke: 4
+    padding: 24
+- source: cpu
+  label: CPU
+  x: 486
+  y: 6
+  width: 468
+  height: 228
+  accent: '#a9b3c1'
+  opacity: 1
+  background_opacity: 0
+  style:
+    kind: bar
+    weight: regular
+    foreground: '#f5f7fa'
+    radius: 0
+    track: '#2a2f37'
+    stroke: 4
+    padding: 24
+- source: memory
+  label: MEMORY
+  x: 486
+  y: 246
+  width: 468
+  height: 228
+  accent: '#a9b3c1'
+  opacity: 1
+  background_opacity: 0
+  style:
+    kind: bar
+    weight: regular
+    foreground: '#f5f7fa'
+    radius: 0
+    track: '#2a2f37'
+    stroke: 4
+    padding: 24
+- source: gpu0.load
+  label: GPU
+  x: 966
+  y: 6
+  width: 468
+  height: 228
+  accent: '#a9b3c1'
+  opacity: 1
+  background_opacity: 0
+  style:
+    kind: bar
+    weight: regular
+    foreground: '#f5f7fa'
+    radius: 0
+    track: '#2a2f37'
+    stroke: 4
+    padding: 24
+- source: gpu0.vram
+  label: VRAM
+  x: 966
+  y: 246
+  width: 468
+  height: 228
+  accent: '#a9b3c1'
+  opacity: 1
+  background_opacity: 0
+  style:
+    kind: bar
+    weight: regular
+    foreground: '#f5f7fa'
+    radius: 0
+    track: '#2a2f37'
+    stroke: 4
+    padding: 24
+- source: gpu0.temperature
+  label: GPU TEMP
+  x: 1446
+  y: 6
+  width: 468
+  height: 228
+  accent: '#a9b3c1'
+  opacity: 1
+  background_opacity: 0
+  style:
+    kind: value
+    weight: regular
+    foreground: '#f5f7fa'
+    radius: 0
+    track: '#2a2f37'
+    stroke: 4
+    padding: 24
+- source: disk
+  label: DISK
+  x: 1446
+  y: 246
+  width: 468
+  height: 228
+  accent: '#a9b3c1'
+  opacity: 1
+  background_opacity: 0
+  style:
+    kind: bar
+    weight: regular
+    foreground: '#f5f7fa'
+    radius: 0
+    track: '#2a2f37'
+    stroke: 4
+    padding: 24

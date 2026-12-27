@@ -1,0 +1,41 @@
+[Unit]
+Description=Scry88 display
+After=graphical-session-pre.target
+# X-Scry88-Managed: setup may replace this file. Use a drop-in for local changes.
+
+[Service]
+ExecStart=@EXEC@ run %E/scry88/dashboard.scryprofile --usb
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=5
+# Stopping normally ends with the interrupt status.
+SuccessExitStatus=130
+TimeoutStopSec=10
+Environment=PYTHONDONTWRITEBYTECODE=1
+# Return large picture buffers to Linux (glibc).
+Environment=MALLOC_MMAP_THRESHOLD_=131072
+
+# The display needs one USB device, read-only sensors and local D-Bus sleep events.
+UMask=0077
+LimitCORE=0
+TasksMax=64
+MemoryMax=512M
+# If a video needs too much memory, only its helper ends. The panel stays on.
+OOMPolicy=continue
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service @sandbox
+SystemCallFilter=~@privileged @resources @debug
+SystemCallFilter=prlimit64 setrlimit
+SystemCallFilter=~@keyring @clock syslog sethostname setdomainname
+KeyringMode=private
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=default.target

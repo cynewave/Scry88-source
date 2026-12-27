@@ -1,0 +1,15 @@
+pkgname=scry88
+pkgver=1.0.0
+pkgrel=1
+pkgdesc='Local mini-display designer and runtime'
+arch=('any')
+license=('GPL-3.0-or-later' 'CC0-1.0' 'CC-BY-4.0' 'MIT')
+depends=('python>=3.10' 'python-pillow' 'python-yaml' 'python-cryptography' 'pyside6' 'python-pyte' 'util-linux' 'fontconfig' 'ttf-dejavu' 'libusb' 'libseccomp')
+optdepends=('ffmpeg: video wallpaper playback' 'libpulse: sound of video widgets' 'python-dbus: logind sleep events' 'python-gobject: logind sleep events')
+install=scry88.install
+options=('!strip' '!debug')
+source=('payload.tar')
+sha256sums=('@HASH@')
+package() {
+    cp -a "$srcdir/usr" "$pkgdir/"
+}

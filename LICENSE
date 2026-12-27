@@ -1,0 +1,35 @@
+Scry88 licensing
+
+Copyright 2026 Scry88 contributors. These grants cover original
+Scry88 material only. Third-party works retain their own terms.
+
+Application code, tests, tools, packaging, workflows and the original
+application icon are licensed under GPL-3.0-or-later.
+
+Scry88 is free software: you can redistribute it and/or modify it
+under the terms of the GNU General Public License as published by the
+Free Software Foundation, either version 3 of the License, or (at your
+option) any later version.
+
+Scry88 is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License along
+with Scry88. If not, see <https://www.gnu.org/licenses/>.
+The full text is in LICENSES/GPL-3.0.txt.
+
+The original examples, templates and schemas under examples/, schemas/
+and scry88/templates/ are dedicated to the public domain under the
+CC0 1.0 Universal dedication (CC0-1.0). See LICENSES/CC0-1.0.txt.
+
+Original documentation (*.md) is licensed under the
+Creative Commons Attribution 4.0 International license (CC-BY-4.0).
+Credit Scry88 contributors, link to the original source when supplied,
+include a link to https://creativecommons.org/licenses/by/4.0/ and
+indicate any changes. See LICENSES/CC-BY-4.0.txt.
+
+This notice does not relicense external dependencies, third-party
+material, or user media. See NOTICE for credits. License texts themselves
+are reproduced under their respective terms.

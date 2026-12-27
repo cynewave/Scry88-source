@@ -1,0 +1,36 @@
+[Unit]
+Description=Scry88 online sources
+After=graphical-session.target
+# X-Scry88-Managed: setup may replace this file. Use a drop-in for local changes.
+
+[Service]
+ExecStart=@EXEC@ collect
+Restart=on-failure
+RestartSec=30
+# Stopping normally ends with the interrupt status.
+SuccessExitStatus=130
+TimeoutStopSec=10
+Environment=PYTHONDONTWRITEBYTECODE=1
+
+# Asks only the addresses chosen in Scry88. The display itself has no network access.
+UMask=0077
+LimitCORE=0
+TasksMax=16
+MemoryMax=128M
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service @sandbox
+SystemCallFilter=~@privileged @resources @debug
+SystemCallFilter=prlimit64 setrlimit
+SystemCallFilter=~@keyring @clock syslog sethostname setdomainname
+KeyringMode=private
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=default.target

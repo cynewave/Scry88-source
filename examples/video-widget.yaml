@@ -1,0 +1,20 @@
+version: 1
+rotation: 0
+background: '#101827'
+widgets:
+- source: video
+  label: VIDEO
+  clip: 'a5c7163c17a541ccad6e76cd38f10e66'
+  x: 16
+  y: 16
+  width: 448
+  height: 252
+  accent: '#6eddd0'
+  opacity: 1
+  background_opacity: 0
+  style:
+    kind: video
+    fit: contain
+    radius: 14
+    padding: 0
+    border: 0

@@ -1,0 +1,326 @@
+version: 1
+rotation: 90
+background: '#060f1e'
+widgets:
+- source: time
+  label: LOCAL TIME
+  x: 10
+  y: 10
+  width: 227
+  height: 224
+  accent: '#5de2c6'
+  opacity: 1
+  background_opacity: 0.9
+  style:
+    kind: value
+    align: center
+    gradient: vertical
+    fill: '#101c32'
+    end: '#1b3046'
+    border: 1
+    outline: '#487497'
+    radius: 18
+    stroke: 5
+    shadow: 3
+- source: cpu
+  label: CPU LOAD
+  x: 249
+  y: 10
+  width: 227
+  height: 224
+  accent: '#94baff'
+  opacity: 1
+  background_opacity: 0.9
+  style:
+    kind: gauge
+    align: center
+    gradient: horizontal
+    fill: '#101c32'
+    end: '#1b3046'
+    border: 1
+    outline: '#487497'
+    radius: 18
+    stroke: 10
+    shadow: 3
+- source: memory
+  label: MEMORY
+  x: 488
+  y: 10
+  width: 227
+  height: 224
+  accent: '#ffbd7b'
+  opacity: 1
+  background_opacity: 0.9
+  style:
+    kind: graph
+    align: center
+    gradient: horizontal
+    fill: '#101c32'
+    end: '#1b3046'
+    border: 1
+    outline: '#487497'
+    radius: 18
+    stroke: 5
+    shadow: 3
+- source: disk
+  label: ROOT DISK
+  x: 727
+  y: 10
+  width: 227
+  height: 224
+  accent: '#d1aeff'
+  opacity: 1
+  background_opacity: 0.9
+  style:
+    kind: bar
+    align: center
+    gradient: vertical
+    fill: '#101c32'
+    end: '#1b3046'
+    border: 1
+    outline: '#487497'
+    radius: 18
+    stroke: 5
+    shadow: 3
+- source: date
+  label: TODAY
+  x: 966
+  y: 10
+  width: 227
+  height: 224
+  accent: '#5de2c6'
+  opacity: 1
+  background_opacity: 0.9
+  style:
+    kind: value
+    align: center
+    gradient: horizontal
+    fill: '#101c32'
+    end: '#1b3046'
+    border: 1
+    outline: '#487497'
+    radius: 18
+    stroke: 5
+    shadow: 3
+- source: gpu0.load
+  label: GPU LOAD
+  x: 1205
+  y: 10
+  width: 227
+  height: 224
+  accent: '#94baff'
+  opacity: 1
+  background_opacity: 0.9
+  style:
+    kind: gauge
+    align: center
+    gradient: horizontal
+    fill: '#101c32'
+    end: '#1b3046'
+    border: 1
+    outline: '#487497'
+    radius: 18
+    stroke: 10
+    shadow: 3
+- source: gpu0.temperature
+  label: GPU TEMP
+  x: 1444
+  y: 10
+  width: 227
+  height: 224
+  accent: '#ffbd7b'
+  opacity: 1
+  background_opacity: 0.9
+  style:
+    kind: bar
+    align: center
+    gradient: vertical
+    fill: '#101c32'
+    end: '#1b3046'
+    border: 1
+    outline: '#487497'
+    radius: 18
+    stroke: 5
+    shadow: 3
+    warning: 80
+- source: gpu0.vram
+  label: VRAM
+  x: 1683
+  y: 10
+  width: 227
+  height: 224
+  accent: '#d1aeff'
+  opacity: 1
+  background_opacity: 0.9
+  style:
+    kind: graph
+    align: center
+    gradient: horizontal
+    fill: '#101c32'
+    end: '#1b3046'
+    border: 1
+    outline: '#487497'
+    radius: 18
+    stroke: 5
+    shadow: 3
+- source: uptime
+  label: UPTIME
+  x: 10
+  y: 246
+  width: 227
+  height: 224
+  accent: '#5de2c6'
+  opacity: 1
+  background_opacity: 0.9
+  style:
+    kind: value
+    align: center
+    gradient: horizontal
+    fill: '#101c32'
+    end: '#1b3046'
+    border: 1
+    outline: '#487497'
+    radius: 18
+    stroke: 5
+    shadow: 3
+- source: cpu0
+  label: CORE 0
+  x: 249
+  y: 246
+  width: 227
+  height: 224
+  accent: '#94baff'
+  opacity: 1
+  background_opacity: 0.9
+  style:
+    kind: graph
+    align: center
+    gradient: vertical
+    fill: '#101c32'
+    end: '#1b3046'
+    border: 1
+    outline: '#487497'
+    radius: 18
+    stroke: 5
+    shadow: 3
+- source: cpu1
+  label: CORE 1
+  x: 488
+  y: 246
+  width: 227
+  height: 224
+  accent: '#ffbd7b'
+  opacity: 1
+  background_opacity: 0.9
+  style:
+    kind: gauge
+    align: center
+    gradient: horizontal
+    fill: '#101c32'
+    end: '#1b3046'
+    border: 1
+    outline: '#487497'
+    radius: 18
+    stroke: 10
+    shadow: 3
+- source: cpu2
+  label: CORE 2
+  x: 727
+  y: 246
+  width: 227
+  height: 224
+  accent: '#d1aeff'
+  opacity: 1
+  background_opacity: 0.9
+  style:
+    kind: bar
+    align: center
+    gradient: horizontal
+    fill: '#101c32'
+    end: '#1b3046'
+    border: 1
+    outline: '#487497'
+    radius: 18
+    stroke: 5
+    shadow: 3
+- source: cpu3
+  label: CORE 3
+  x: 966
+  y: 246
+  width: 227
+  height: 224
+  accent: '#5de2c6'
+  opacity: 1
+  background_opacity: 0.9
+  style:
+    kind: graph
+    align: center
+    gradient: vertical
+    fill: '#101c32'
+    end: '#1b3046'
+    border: 1
+    outline: '#487497'
+    radius: 18
+    stroke: 5
+    shadow: 3
+- source: cpu4
+  label: CORE 4
+  x: 1205
+  y: 246
+  width: 227
+  height: 224
+  accent: '#94baff'
+  opacity: 1
+  background_opacity: 0.9
+  style:
+    kind: bar
+    align: center
+    gradient: horizontal
+    fill: '#101c32'
+    end: '#1b3046'
+    border: 1
+    outline: '#487497'
+    radius: 18
+    stroke: 5
+    shadow: 3
+- source: cpu5
+  label: CORE 5
+  x: 1444
+  y: 246
+  width: 227
+  height: 224
+  accent: '#ffbd7b'
+  opacity: 1
+  background_opacity: 0.9
+  style:
+    kind: gauge
+    align: center
+    gradient: horizontal
+    fill: '#101c32'
+    end: '#1b3046'
+    border: 1
+    outline: '#487497'
+    radius: 18
+    stroke: 10
+    shadow: 3
+- source: gpu0.power
+  label: GPU POWER
+  x: 1683
+  y: 246
+  width: 227
+  height: 224
+  accent: '#d1aeff'
+  opacity: 1
+  background_opacity: 0.9
+  style:
+    kind: value
+    align: center
+    gradient: vertical
+    fill: '#101c32'
+    end: '#1b3046'
+    border: 1
+    outline: '#487497'
+    radius: 18
+    stroke: 5
+    shadow: 3
+    maximum: 300

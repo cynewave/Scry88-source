@@ -1,0 +1,12 @@
+version: 1
+pages:
+  - layout: first-monitor.yaml
+    seconds: 15
+  - layout: full-dashboard.yaml
+    seconds: 30
+schedule:
+  - layout: first-monitor.yaml
+    days: [Mon, Tue, Wed, Thu, Fri, Sat, Sun]
+    start: "22:00"
+    end: "07:00"
+remap: {}

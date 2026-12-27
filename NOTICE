@@ -1,0 +1,20 @@
+Scry88 code is GPL-3.0-or-later. See LICENSE for file scope.
+No association with or endorsement by Lian Li is claimed.
+
+System dependencies are installed separately and remain under their own
+terms. The desktop uses replaceable PySide6 and Qt Core, GUI and Widgets.
+See https://doc.qt.io/qtforpython-6/licenses.html and the accompanying LGPLv3
+and GPLv3 texts. Obtain source matching the installed Qt and PySide builds
+through their distributors or https://download.qt.io/official_releases/.
+You may replace these libraries and debug changes to them. No Qt binaries
+are bundled. Python, Pillow, PyYAML, pyte, cryptography, libusb, libseccomp,
+DejaVu fonts and optional FFmpeg retain their respective licenses.
+The full list is in docs/DEPENDENCIES.md.
+
+The USB adapter was written with reference to these MIT-licensed projects.
+Their copyright and permission notices are in LICENSES/.
+
+- LumaLi, Copyright (c) 2026 LumaLi contributors
+  https://github.com/Najibra/LumaLi
+- lian-li-linux, Copyright (c) 2026 sgtaziz
+  https://github.com/sgtaziz/lian-li-linux

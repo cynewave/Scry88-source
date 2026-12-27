@@ -1,0 +1,159 @@
+version: 1
+rotation: 90
+background: '#01070d'
+widgets:
+- source: cpu
+  label: CPU LOAD
+  x: 6
+  y: 6
+  width: 468
+  height: 468
+  accent: '#35dcff'
+  opacity: 1
+  background_opacity: 0.55
+  style:
+    kind: gauge
+    font: Mono
+    fill: '#062334'
+    end: '#020a12'
+    gradient: vertical
+    foreground: '#d8f8ff'
+    outline: '#1fb6d9'
+    border: 2
+    border_opacity: 70
+    radius: 234
+    track: '#0e3a4c'
+    stroke: 10
+- source: time
+  label: LOCAL TIME
+  x: 486
+  y: 6
+  width: 468
+  height: 228
+  accent: '#35dcff'
+  opacity: 1
+  background_opacity: 0.55
+  style:
+    kind: value
+    font: Mono
+    fill: '#062334'
+    end: '#020a12'
+    gradient: vertical
+    foreground: '#d8f8ff'
+    outline: '#1fb6d9'
+    border: 2
+    border_opacity: 70
+    radius: 2
+    track: '#0e3a4c'
+    stroke: 6
+    align: center
+- source: cpu
+  label: CPU TRACE
+  x: 486
+  y: 246
+  width: 468
+  height: 228
+  accent: '#35dcff'
+  opacity: 1
+  background_opacity: 0.55
+  style:
+    kind: graph
+    font: Mono
+    fill: '#062334'
+    end: '#020a12'
+    gradient: vertical
+    foreground: '#d8f8ff'
+    outline: '#1fb6d9'
+    border: 2
+    border_opacity: 70
+    radius: 2
+    track: '#0e3a4c'
+    stroke: 6
+- source: gpu0.load
+  label: GPU TRACE
+  x: 966
+  y: 6
+  width: 468
+  height: 228
+  accent: '#ffb03a'
+  opacity: 1
+  background_opacity: 0.55
+  style:
+    kind: graph
+    font: Mono
+    fill: '#062334'
+    end: '#020a12'
+    gradient: vertical
+    foreground: '#d8f8ff'
+    outline: '#a8762b'
+    border: 2
+    border_opacity: 70
+    radius: 2
+    track: '#0e3a4c'
+    stroke: 6
+- source: memory
+  label: MEMORY
+  x: 966
+  y: 246
+  width: 228
+  height: 228
+  accent: '#35dcff'
+  opacity: 1
+  background_opacity: 0.55
+  style:
+    kind: bar
+    font: Mono
+    fill: '#062334'
+    end: '#020a12'
+    gradient: vertical
+    foreground: '#d8f8ff'
+    outline: '#1fb6d9'
+    border: 2
+    border_opacity: 70
+    radius: 2
+    track: '#0e3a4c'
+    stroke: 6
+- source: gpu0.vram
+  label: VRAM
+  x: 1206
+  y: 246
+  width: 228
+  height: 228
+  accent: '#ffb03a'
+  opacity: 1
+  background_opacity: 0.55
+  style:
+    kind: bar
+    font: Mono
+    fill: '#062334'
+    end: '#020a12'
+    gradient: vertical
+    foreground: '#d8f8ff'
+    outline: '#a8762b'
+    border: 2
+    border_opacity: 70
+    radius: 2
+    track: '#0e3a4c'
+    stroke: 6
+- source: gpu0.load
+  label: GPU LOAD
+  x: 1446
+  y: 6
+  width: 468
+  height: 468
+  accent: '#ffb03a'
+  opacity: 1
+  background_opacity: 0.55
+  style:
+    kind: gauge
+    font: Mono
+    fill: '#062334'
+    end: '#020a12'
+    gradient: vertical
+    foreground: '#d8f8ff'
+    outline: '#a8762b'
+    border: 2
+    border_opacity: 70
+    radius: 234
+    track: '#0e3a4c'
+    stroke: 10

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="920" height="200" viewBox="0 0 920 200">
+<title>Scry88</title>
+<defs>
+<linearGradient id="fold" x1="0" y1="0" x2="0" y2="1">
+<stop stop-color="#476317"/><stop offset=".32" stop-color="#a7dd33"/><stop offset=".55" stop-color="#476317"/><stop offset=".77" stop-color="#a7dd33"/><stop offset="1" stop-color="#476317"/>
+</linearGradient>
+<linearGradient id="cap"><stop stop-color="#d7ff58"/><stop offset=".72" stop-color="#d7ff58"/><stop offset="1" stop-color="#a7dd33"/></linearGradient>
+<linearGradient id="face" x2=".4" y2="1"><stop stop-color="#d7ff58"/><stop offset=".68" stop-color="#d7ff58"/><stop offset="1" stop-color="#a7dd33"/></linearGradient>
+<g id="eight">
+<path fill="url(#fold)" d="M8 38Q0 45 0 57Q0 76 21 88L108 138Q117 144 107 153L136 148Q144 141 144 128Q144 110 123 98L36 48Q27 42 37 36Z"/>
+<path fill="url(#cap)" d="M5 41L34 10Q43 0 56 0H105Q116 0 125 10L139 26L121 45Q115 36 105 36H26Q12 36 5 41Z"/>
+<path transform="rotate(180 72 93)" fill="url(#cap)" d="M5 41L34 10Q43 0 56 0H105Q116 0 125 10L139 26L121 45Q115 36 105 36H26Q12 36 5 41Z"/>
+<path fill="url(#face)" d="M117 4Q126 9 137 23Q144 31 144 44V57Q144 76 125 87L15 151Q3 159 27 182Q18 177 7 163Q0 155 0 142V129Q0 110 19 99L129 35Q141 27 117 4Z"/>
+</g></defs>
+<g fill="none" stroke="#fbfcff" stroke-width="17" transform="translate(12 54)">
+<path d="M75 13C53 -6 5 -4 5 22C5 54 73 36 73 69C73 98 22 100 0 78"/>
+<path d="M237 13A46 46 0 1 0 237 79"/>
+<path d="M326 94V1H365C407 1 407 54 365 54H326M363 54L395 94"/>
+<path d="M467 -3L508 50L549 -3M508 50V94"/>
+</g><g transform="translate(608 7)"><use xlink:href="#eight"/><use xlink:href="#eight" x="156"/></g></svg>

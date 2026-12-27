@@ -1,0 +1,138 @@
+version: 1
+rotation: 90
+background: '#101826'
+colors:
+  main: '#53ead6'
+  card: '#101c32'
+other:
+  zoom: 1.5
+  x: 0.2
+  y: 0.5
+widgets:
+- source: cpu
+  label: CPU
+  accent: '#53ead6'
+  x: 0
+  y: 0
+  width: 200
+  height: 200
+  opacity: 1
+  background_opacity: 0.8
+  style:
+    kind: gauge
+    radius: 4
+    font: Mono
+    padding: 12
+    maximum: 200
+    minimum: 10
+    unit: W
+    thresholds: '75 #ffaa00, 85 #ff3333'
+  group: 1
+  uses:
+    accent: main
+  linked: 1
+  refresh: 2000
+  other:
+    x: 0
+    y: 0
+    width: 200
+    height: 200
+- source: memory
+  label: MEMORY
+  accent: '#53ead6'
+  x: 210
+  y: 0
+  width: 200
+  height: 200
+  opacity: 1
+  background_opacity: 0.8
+  style:
+    kind: bar
+  group: 1
+  linked: 1
+  locked: true
+- source: gpu0.temperature
+  label: GPU0.TEMPERATURE
+  accent: '#53ead6'
+  x: 420
+  y: 0
+  width: 200
+  height: 200
+  opacity: 1
+  background_opacity: 0.8
+  visible:
+    when: idle
+    minutes: 5
+- source: datetime
+  label: DATETIME
+  accent: '#53ead6'
+  x: 630
+  y: 0
+  width: 200
+  height: 200
+  opacity: 1
+  background_opacity: 0.8
+  clock: 12
+- source: zone.Europe.Berlin
+  label: ZONE.EUROPE.BERLIN
+  accent: '#53ead6'
+  x: 840
+  y: 0
+  width: 200
+  height: 200
+  opacity: 1
+  background_opacity: 0.8
+- source: timer.1
+  label: TIMER.1
+  accent: '#53ead6'
+  x: 1050
+  y: 0
+  width: 200
+  height: 200
+  opacity: 1
+  background_opacity: 0.8
+- source: calendar
+  label: CALENDAR
+  accent: '#53ead6'
+  x: 1260
+  y: 0
+  width: 200
+  height: 200
+  opacity: 1
+  background_opacity: 0.8
+  style:
+    kind: calendar
+- source: jobs
+  label: JOBS
+  accent: '#53ead6'
+  x: 1470
+  y: 0
+  width: 200
+  height: 200
+  opacity: 1
+  background_opacity: 0.8
+  style:
+    kind: jobs
+  private: true
+- source: data.studio.render.progress
+  label: DATA.STUDIO.RENDER
+  accent: '#53ead6'
+  x: 0
+  y: 220
+  width: 200
+  height: 200
+  opacity: 1
+  background_opacity: 0.8
+  style:
+    kind: bar
+  hidden: true
+- source: text
+  label: TEXT
+  accent: '#53ead6'
+  x: 210
+  y: 220
+  width: 200
+  height: 200
+  opacity: 1
+  background_opacity: 0.8
+  lock_ratio: true

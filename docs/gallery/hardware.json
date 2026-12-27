@@ -1,0 +1,27 @@
+{
+  "format": "scry88-hardware",
+  "version": 1,
+  "displays": [
+    {
+      "name": "Lian Li 8.8 inch Universal Screen",
+      "usb": "1cbe:a088",
+      "size": "480x1920",
+      "adapter": "lianli",
+      "firmware": [
+        "lianli88_0001_0018"
+      ],
+      "status": "tested",
+      "rate": {
+        "usual": 12,
+        "tried": 24
+      },
+      "tested": "2026-12-26",
+      "by": "project owner",
+      "evidence": "docs/VALIDATION.md",
+      "unknown": [
+        "sleep and wake",
+        "several displays at once"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+name: GPU Temperature
+version: 1
+size:
+  width: 240
+  height: 240
+sensor: gpu.temperature
+display:
+  type: radial
+  minimum: 0
+  maximum: 100
+  unit: "°C"
+style:
+  background: transparent
+  opacity: 0.85
+  foreground: "#FFFFFF"
+  accent: "#00FFAA"
+thresholds:
+  - above: 75
+    color: "#FFAA00"
+  - above: 85
+    color: "#FF3333"
+refresh: 1000

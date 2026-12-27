@@ -1,0 +1,30 @@
+name: Theme or widget pack
+description: Submit a pack for review, or report one
+body:
+  - type: markdown
+    attributes:
+      value: Read docs/gallery/README.md first. Everything here is public. Do not report security problems here. See SECURITY.md.
+  - type: dropdown
+    id: what
+    attributes:
+      label: What is this about?
+      options: [Submit a new pack, Submit a new release, Report a problem with a pack, Withdraw my pack]
+    validations:
+      required: true
+  - type: input
+    id: pack
+    attributes:
+      label: Pack id, release and SHA-256
+      description: tools/make_pack.py --check prints them
+    validations:
+      required: true
+  - type: textarea
+    id: origin
+    attributes:
+      label: Where does each picture, video and design come from, and under which license?
+  - type: textarea
+    id: details
+    attributes:
+      label: Tested screens, or what is wrong
+    validations:
+      required: true

@@ -1,0 +1,16 @@
+version: 1
+pages:
+  - layout: styled-16.yaml
+    seconds: 30
+  - layout: landscape.yaml
+    seconds: 15
+brightness: 70
+power:
+  - days: [Mon, Tue, Wed, Thu, Fri, Sat, Sun]
+    start: "20:00"
+    end: "23:00"
+    level: 25
+  - days: [Mon, Tue, Wed, Thu, Fri, Sat, Sun]
+    start: "23:00"
+    end: "07:00"
+    level: 0

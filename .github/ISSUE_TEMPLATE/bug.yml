@@ -1,0 +1,30 @@
+name: Bug report
+description: Something does not work
+body:
+  - type: markdown
+    attributes:
+      value: Do not report security problems here. See SECURITY.md. Remove personal information from logs and screenshots.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Scry88 version, Linux distribution and desktop
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Problem report
+      description: From Panel → Create report… or scry88 report. It has no names, paths or labels.
+      render: text
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: Output of journalctl --user -u scry88 -n 50
+      render: text

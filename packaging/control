@@ -1,0 +1,10 @@
+Package: scry88
+Version: 1.0.0-1
+Architecture: all
+Maintainer: Scry88 contributors <noreply@localhost.invalid>
+Section: utils
+Priority: optional
+Depends: python3 (>= 3.10), python3-pil, python3-yaml, python3-cryptography, python3-pyside6.qtwidgets | python3-pyqt6, python3-pyte, util-linux, fontconfig, fonts-dejavu-core, libusb-1.0-0, libseccomp2
+Recommends: ffmpeg, pulseaudio-utils, pkexec | policykit-1, python3-dbus, python3-gi
+Description: Local mini-display designer and runtime
+ Build and preview dashboards, schedule themes and manage compatible displays.

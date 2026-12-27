@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scry88"
+version = "1.0.0"
+description = "Local Linux mini-display layout designer, simulator and USB output"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE", "NOTICE", "LICENSES/*.txt"]
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6", "Pillow>=10", "cryptography>=41"]
+
+[project.optional-dependencies]
+designer = ["PySide6-Essentials>=6.5", "pyte>=0.8"]
+
+[project.scripts]
+scry88 = "scry88.__main__:main"
+
+[tool.setuptools]
+packages = ["scry88"]
+
+[tool.setuptools.package-data]
+scry88 = ["templates/*", "icons/*"]
+
+[tool.setuptools.data-files]
+"share/applications" = ["packaging/desktop/scry88.desktop"]
+"share/icons/hicolor/scalable/apps" = ["packaging/desktop/scry88.svg"]
+"share/pixmaps" = ["scry88/icons/scry88.png"]
+"share/icons/hicolor/16x16/apps" = ["packaging/desktop/png/16/scry88.png"]
+"share/icons/hicolor/22x22/apps" = ["packaging/desktop/png/22/scry88.png"]
+"share/icons/hicolor/24x24/apps" = ["packaging/desktop/png/24/scry88.png"]
+"share/icons/hicolor/32x32/apps" = ["packaging/desktop/png/32/scry88.png"]
+"share/icons/hicolor/48x48/apps" = ["packaging/desktop/png/48/scry88.png"]
+"share/icons/hicolor/64x64/apps" = ["packaging/desktop/png/64/scry88.png"]
+"share/icons/hicolor/96x96/apps" = ["packaging/desktop/png/96/scry88.png"]
+"share/icons/hicolor/128x128/apps" = ["packaging/desktop/png/128/scry88.png"]
+"share/icons/hicolor/192x192/apps" = ["packaging/desktop/png/192/scry88.png"]
+"share/icons/hicolor/256x256/apps" = ["packaging/desktop/png/256/scry88.png"]
+"share/icons/hicolor/512x512/apps" = ["scry88/icons/scry88.png"]

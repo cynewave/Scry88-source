@@ -1,0 +1,33 @@
+{
+  "format": "scry88-catalog",
+  "version": 1,
+  "packs": [
+    {
+      "id": "night-set",
+      "release": "1.0",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "size": 48213,
+      "author": {
+        "name": "Ann Example",
+        "verified": false
+      },
+      "license": "CC-BY-4.0",
+      "screens": [
+        "480x1920"
+      ],
+      "sensors": [
+        "cpu",
+        "gpu.temperature",
+        "time"
+      ],
+      "private": [],
+      "providers": [],
+      "media": 1,
+      "review": {
+        "status": "submitted",
+        "date": "2026-12-26",
+        "note": "An example, not a real pack."
+      }
+    }
+  ]
+}

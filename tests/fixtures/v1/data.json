@@ -1,0 +1,29 @@
+{
+ "format": "scry88-data",
+ "version": 1,
+ "producer": "data",
+ "name": "Fixture",
+ "sent": 1798300000,
+ "expires": 30,
+ "values": [
+  {
+   "id": "fps",
+   "value": 59.9,
+   "unit": "fps"
+  },
+  {
+   "id": "lost",
+   "error": "No answer"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "render",
+   "name": "Holiday film",
+   "state": "running",
+   "progress": 40,
+   "detail": "Scene 4",
+   "ends": 1798300600
+  }
+ ]
+}

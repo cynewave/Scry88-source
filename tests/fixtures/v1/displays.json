@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "displays": [
+  {
+   "id": "main",
+   "name": "Display main",
+   "model": "lianli88",
+   "serial": "A1",
+   "port": "1-3",
+   "profile": "",
+   "rotation": null,
+   "private": false,
+   "enabled": true
+  },
+  {
+   "id": "2",
+   "name": "Display 2",
+   "model": "lianli88",
+   "serial": "",
+   "port": "1-4",
+   "profile": "/home/user/b.scryprofile",
+   "rotation": 0,
+   "private": false,
+   "enabled": true
+  }
+ ]
+}
