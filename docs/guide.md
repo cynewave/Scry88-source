@@ -486,3 +486,11 @@ A private mapping in the XDG configuration directory under scry88/wallpapers ass
 Use only trusted local files. Playback needs /usr/bin/ffmpeg and /usr/bin/ffprobe. No network feeds, playlists or remote wallpaper URLs. For low memory, start with 1920 × 480 or 480 × 1920. For uncropped photos choose a source with room to pan. Very large files are downsampled before framing and deep zoom may soften edges. Stills above 32 MP and animated images above 8 MiPixels are rejected.
 
  The same renderer provides the preview and hardware image. Rotation 90 is the known landscape mounting, 270 inverted, 0 portrait and 180 inverted portrait. Change rotation in YAML within the same aspect, or start with the other example when changing aspect. Selection outlines are editor-only.
+
+## Follow the computer's lights
+
+Widget colors can move with a lighting program's spectrum. Create `~/.config/scry88/lights.json`:
+
+    {"follow": true, "settings": "~/.config/spectrum-rgb/config.json"}
+
+The settings file needs `hue_start`, `hue_end`, `cycle_seconds` and `wave_spread`. The lighting program must take its phase from the monotonic clock divided by `cycle_seconds`. Colors change four times a second, only on the panel. The saved dashboard keeps its own colors, and they come back when `follow` is `false`. Colors by value and warnings still apply. Turning off movement also stops this.

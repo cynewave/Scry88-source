@@ -14,7 +14,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from . import adapters, alerts, clips, context, displays, media, orient, privacy, render, resources, safety, service, styles, theme
+from . import adapters, alerts, clips, context, displays, lights, media, orient, privacy, render, resources, safety, service, styles, theme
 from . import sensors as sensing
 from .profile import Playlist, layouts
 
@@ -77,6 +77,8 @@ class Page:
         self.history = styles.History()
         self.last = self.charted = None
         self.governor = None
+        # Set by the runtime if the panel may follow the computer's lights.
+        self.lights = None
         self.values = {}
         self.source = None
         self.still = None
@@ -152,6 +154,8 @@ class Page:
         # Follow typing closely, but only while a terminal is open.
         if self.typing and self.values.get("terminal"):
             return 1 / 8
+        if self.lights and self.lights.spectrum:
+            return lights.STEP
         # Privacy, power and requests are looked at every second in any mode.
         return min(1, resources.mode.seconds)
 
@@ -199,10 +203,13 @@ class Page:
 
         steps = []
         above = []
-        for w in self.visible:
+        for original in self.visible:
+            w = original
             position = (w["x"], w["y"])
             if isinstance(w, render.PrivacyClock):
                 w.over = bool(self.source or self.still)
+            elif self.lights:
+                w = self.lights.paint(w, self.size[1])
             frame = frames.get(w.get("clip"))
             covered = any(overlaps(w, other) for other in above)
             paper = self.players.papers.get(w.get("paper"))
@@ -211,7 +218,7 @@ class Page:
                 # Never opaque, so what lies below is always put back.
                 place += [None, True]
             elif frame is None:
-                layer = self.layer(w)
+                layer = self.layer(original, w)
             else:
                 layer, *place = render.clip_parts(w, frame.size, paper)
             if covered:
@@ -248,15 +255,15 @@ class Page:
         before, self.shown = self.shown, shown
         return before != shown
 
-    def layer(self, w):
-        """Terminal output must not redraw every other widget."""
+    def layer(self, w, painted):
+        """Terminal output must not redraw every other widget. Painted is w in the colors to draw."""
         values = self.values
         if id(w) in self.held:
             values = {**values, w["source"]: self.held[id(w)][1]}
         if not self.typing or w["source"] == "terminal":
-            return render.tile(w, values)
+            return render.tile(painted, values)
         if id(w) not in self.layers:
-            self.layers[id(w)] = render.tile(w, values)
+            self.layers[id(w)] = render.tile(painted, values)
         return self.layers[id(w)]
 
     @staticmethod
@@ -307,6 +314,9 @@ class Page:
             if screen is not self.values.get("terminal"):
                 self.values = {**self.values, "terminal": screen}
                 changed = True
+        if self.lights and self.lights.due(now):
+            self.layers = {}
+            changed = True
         heard = False
         if self.meters:
             found = sensors.levels.read(self.meters)
@@ -523,6 +533,7 @@ class Runner:
         self.chosen = resources.load()
         resources.use(self.chosen["mode"], displays.running())
         self.governor = resources.Governor(self.chosen["ease"])
+        self.lights = lights.Follower()
         # Why private content is hidden, and what the open page was filtered for.
         self.hidden, self.rules = self.keeper.state(), None
         self.veil = None
@@ -865,6 +876,8 @@ class Runner:
         log(f"Page {target}")
         self.page.inputs = self.inputs
         self.page.governor = self.governor
+        if not self.safe:
+            self.page.lights = self.lights
         self.sensors.prepare(self.page.needs | self.board.sources | self.chooser.sources)
         missing = {n for n in self.page.needs if n not in self.sensors.names and n not in styles.SPECIAL}
         if missing:

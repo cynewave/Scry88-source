@@ -43,7 +43,7 @@ class Choice(unittest.TestCase):
         self.assertEqual(found, {"eco": (1287, "fps=8"), "balanced": (1920, "fps=12"), "performance": (1920, "fps=24")})
 
     def test_page_interval(self):
-        page = MagicMock(animated=False, typing=False)
+        page = MagicMock(animated=False, typing=False, lights=None)
         want = {"eco": 1, "balanced": 1, "performance": 0.5}
         for name, seconds in want.items():
             resources.use(name)
