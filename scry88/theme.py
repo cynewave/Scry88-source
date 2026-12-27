@@ -58,7 +58,7 @@ def validate(doc):
     newer(doc, "dashboard")
     require(
         isinstance(doc, dict)
-        and set(doc) - {"colors", "other", "typeface"} == {"version", "rotation", "background", "widgets"},
+        and set(doc) - {"colors", "other", "typeface", "wallpaper_opacity"} == {"version", "rotation", "background", "widgets"},
         "Expected version, rotation, background and widgets",
     )
     require(type(doc["version"]) is int and doc["version"] == 1, "Unsupported version")
@@ -74,6 +74,8 @@ def validate(doc):
         )
 
     color(doc["background"])
+    seen = doc.get("wallpaper_opacity", 1)
+    require(type(seen) in (int, float) and 0 <= seen <= 1, "Invalid wallpaper opacity")
     colors = doc.get("colors", {})
     require(
         isinstance(colors, dict) and len(colors) <= 16 and all(re.fullmatch("[a-z_]{1,16}", k) for k in colors),

@@ -205,6 +205,57 @@ def drop_down(e, text, symbol, names):
     return b
 
 
+class Fade(W.QSlider):
+    """Wallpaper opacity inside a menu. The menu keeps the keyboard and passes on the keys that move a slider."""
+
+    KEYS = {getattr(C.Qt.Key, "Key_" + k) for k in ("Left", "Right", "Home", "End", "PageUp", "PageDown")}
+
+    def __init__(self, e, menu):
+        super().__init__(C.Qt.Orientation.Horizontal)
+        self.setRange(0, 100)
+        self.setPageStep(10)
+        self.setMinimumWidth(ui.px(130))
+        self.setAccessibleName("Wallpaper opacity")
+        self.setFocusPolicy(C.Qt.FocusPolicy.NoFocus)
+        self.number = ui.label("")
+        self.number.setMinimumWidth(self.number.fontMetrics().horizontalAdvance("100%") + 4)
+        self.box = box = W.QWidget()
+        box.setObjectName("fade")
+        box.setAttribute(C.Qt.WidgetAttribute.WA_StyledBackground)
+        # A click beside the slider must not close the menu.
+        box.setAttribute(C.Qt.WidgetAttribute.WA_NoMousePropagation)
+        box.setToolTip("Lower it to let the dashboard's background color show through")
+        line = W.QHBoxLayout(box)
+        line.setContentsMargins(14, 4, 14, 4)
+        line.addWidget(W.QLabel("Opacity"))
+        line.addWidget(self, 1)
+        line.addWidget(self.number)
+        self.action = W.QWidgetAction(menu)
+        self.action.setDefaultWidget(box)
+        self.valueChanged.connect(e.set_fade)
+        menu.aboutToHide.connect(e.finish_fade)
+        menu.aboutToHide.connect(lambda: self.mark(None))
+        menu.hovered.connect(self.mark)
+        menu.installEventFilter(self)
+
+    def show_value(self, percent, usable):
+        blocked = self.blockSignals(True)
+        self.setValue(percent)
+        self.blockSignals(blocked)
+        self.number.setText(f"{percent}%")
+        self.action.setEnabled(usable)
+
+    def mark(self, action):
+        """Show that the keyboard or pointer is on this row, as on the other rows."""
+        self.box.setStyleSheet("#fade { background: %s; border-radius: 6px; }" % ("#26384f" if action is self.action else "transparent"))
+
+    def eventFilter(self, menu, event):
+        if event.type() == C.QEvent.Type.KeyPress and event.key() in self.KEYS and menu.activeAction() is self.action:
+            self.keyPressEvent(event)
+            return True
+        return False
+
+
 def facing(e):
     """Landscape or portrait, with the current choice on the button."""
     e.facing = W.QPushButton()
@@ -250,14 +301,10 @@ def header(e):
     b.setToolTip("Align and space the selected widgets")
     b.setMenu(arrange.menu(e))
     line.addWidget(b)
-    line.addWidget(
-        drop_down(
-            e,
-            "Wallpaper",
-            "wallpaper",
-            ("Choose wallpaper…", "Move and zoom…", None, "Remove wallpaper"),
-        )
-    )
+    paper = drop_down(e, "Wallpaper", "wallpaper", ("Choose wallpaper…", "Move and zoom…", None, "Remove wallpaper"))
+    e.fade = Fade(e, paper.menu())
+    paper.menu().insertAction(paper.menu().actions()[2], e.fade.action)
+    line.addWidget(paper)
     line.addWidget(
         drop_down(
             e,

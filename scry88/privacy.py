@@ -121,7 +121,7 @@ def beside(w, size):
     return {"xy"[long]: start, ("width", "height")[long]: length}, tuple(area)
 
 
-def layout(rotation, shell=None):
+def layout(rotation, shell=None, seen=1):
     """Date and time only, or with a terminal the user allows."""
     width, height = (1920, 480) if orient.landscape(rotation) else (480, 1920)
     doc = dict(
@@ -131,6 +131,8 @@ def layout(rotation, shell=None):
             accent="#7fdcd2", opacity=1, background_opacity=0,
         )],
     )
+    if seen != 1:
+        doc["wallpaper_opacity"] = seen
     doc["widgets"][0].settings = clockface.load()
     if shell:
         place, doc["widgets"][0].area = beside(shell, (width, height))
@@ -185,7 +187,7 @@ def view(doc, policy):
         # A terminal alone may have nothing to show, so it gets the clock for company.
         if any(not w.get("hidden") and w["source"] != "terminal" for w in doc["widgets"]):
             return doc
-    return layout(doc["rotation"], next(iter(terminals(doc, policy)), None))
+    return layout(doc["rotation"], next(iter(terminals(doc, policy)), None), doc.get("wallpaper_opacity", 1))
 
 
 def wallpaper(policy):

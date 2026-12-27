@@ -68,6 +68,13 @@ def compose(frame, size, crop):
     )
 
 
+def behind(frame, size, crop, doc):
+    """The wallpaper as a dashboard shows it, faded toward the background color."""
+    wall = compose(frame, size, crop)
+    seen = doc.get("wallpaper_opacity", 1)
+    return wall if seen == 1 else Image.blend(Image.new("RGB", size, doc["background"]), wall.convert("RGB"), seen)
+
+
 def binding(layout):
     root = (
         Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config"))

@@ -1,4 +1,4 @@
-# Install and use Scry88 1.0.1
+# Install and use Scry88 1.0.2
 
 Scry88 runs on Linux and drives the Lian Li Universal Screen 8.8" over USB. You can design a dashboard and try it in the simulator before connecting a screen.
 
@@ -6,7 +6,7 @@ Scry88 runs on Linux and drives the Lian Li Universal Screen 8.8" over USB. You 
 
 Use a native package for desktop integration, the USB access rule and the optional login service. The targets are Ubuntu 24.04 or newer, Debian 13 or newer, Fedora and Arch Linux. Use Linux 6.2 or newer. Hardware testing has focused on x86-64 and USB ID `1cbe:a088`. See [tested configurations](VALIDATION.md) for the difference between installation tests and physical panel tests.
 
-If you already have a trusted 1.0.1 package, open a terminal in its folder and run just the **last command** for your distribution. For a published build, [check its origin](RELEASE.md#checking-a-download) first. A checksum alone only checks the file contents.
+If you already have a trusted 1.0.2 package, open a terminal in its folder and run just the **last command** for your distribution. For a published build, [check its origin](RELEASE.md#checking-a-download) first. A checksum alone only checks the file contents.
 
 To build from source, download the repository ZIP, extract it and open a terminal in the folder containing `pyproject.toml`. Run the block for your distribution as your regular user. Only package installation needs administrator access. Use an empty output folder so an old package can't be installed by mistake.
 
@@ -17,7 +17,7 @@ sudo apt update
 sudo apt install python3 dpkg
 python3 packaging/build.py deb --out build-101
 cd build-101
-sudo apt install ./scry88_1.0.1-1_all.deb
+sudo apt install ./scry88_1.0.2-1_all.deb
 ```
 
 The package accepts PyQt6 on systems without PySide6. For video, widget sound and desktop lock detection, install `ffmpeg pulseaudio-utils python3-dbus python3-gi` with apt.
@@ -28,7 +28,7 @@ The package accepts PyQt6 on systems without PySide6. For video, widget sound an
 sudo dnf install python3 rpm-build tar
 python3 packaging/build.py rpm --out build-101
 cd build-101
-sudo dnf install ./scry88-1.0.1-1.noarch.rpm
+sudo dnf install ./scry88-1.0.2-1.noarch.rpm
 ```
 
 For video, widget sound and desktop integration, the recommended packages are `ffmpeg-free pulseaudio-utils python3-dbus python3-gobject-base`. Available video codecs depend on your FFmpeg build.
@@ -39,7 +39,7 @@ For video, widget sound and desktop integration, the recommended packages are `f
 sudo pacman -Syu --needed base-devel python libarchive zstd tar
 python3 packaging/build.py arch --out build-101
 cd build-101
-sudo pacman -U ./scry88-1.0.1-1-any.pkg.tar.zst
+sudo pacman -U ./scry88-1.0.2-1-any.pkg.tar.zst
 ```
 
 Run the build as your normal user. Arch's makepkg refuses to build as root. Optional packages include `ffmpeg libpulse python-dbus python-gobject`.
@@ -52,7 +52,7 @@ scry88 check-profile /usr/share/scry88/examples/evening.scryprofile
 scry88 run /usr/share/scry88/examples/day.scryprofile --frames 1 --output /tmp/scry88-preview.png
 ```
 
-Expect version 1.0.1 and a preview image. These checks don't send anything to USB. If the version is wrong, run `type -a scry88` to check for an older launcher earlier in your path.
+Expect version 1.0.2 and a preview image. These checks don't send anything to USB. If the version is wrong, run `type -a scry88` to check for an older launcher earlier in your path.
 
 ## Put your first dashboard on the screen
 

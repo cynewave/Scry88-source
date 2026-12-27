@@ -1,6 +1,10 @@
 # What has been tested
 
 
+## 1.0.2
+
+All 691 tests passed in English, German, Turkish and Arabic, and again with PySide6. The new tests compare a faded wallpaper on the panel with the designer, for pictures and video, and check that a hidden wallpaper is not decoded. Physical sleep, unplug and overnight tests were not repeated on this version.
+
 ## 1.0.1
 
 All 679 tests passed across five isolated groups on the development PC. The new tests check the starter wallpaper binding, both orientations in the gallery and restoring the wallpaper with Undo. Physical sleep, unplug and overnight tests were not repeated on this version.

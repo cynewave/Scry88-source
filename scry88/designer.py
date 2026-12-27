@@ -229,6 +229,7 @@ class Editor(W.QMainWindow):
         self.source = None
         self.wall = None
         self.crop = media.Crop()
+        self.fading = None
         self.controls = {}
         self.draft = None
         self.autosave = C.QTimer(self)
@@ -315,6 +316,7 @@ class Editor(W.QMainWindow):
         self.actions_by_name["Redo"].setEnabled(bool(self.redo_stack))
         for name in ("Move and zoom…", "Remove wallpaper"):
             self.actions_by_name[name].setEnabled(bool(self.source))
+        self.fade.show_value(round(self.doc.get("wallpaper_opacity", 1) * 100), bool(self.source))
 
     def snapshot(self):
         return deepcopy(self.doc), self.source.path if self.source else None, self.crop
@@ -1877,7 +1879,7 @@ class Editor(W.QMainWindow):
         if self.last_frame is frame:
             return
         self.last_frame = frame
-        self.wall = media.compose(frame, self.size_px, self.crop)
+        self.wall = media.behind(frame, self.size_px, self.crop, self.doc)
         self.base.setPixmap(pixmap(self.wall))
 
     def set_wall(self, source, crop):
@@ -1899,8 +1901,26 @@ class Editor(W.QMainWindow):
                 pixmap(Image.new("RGB", self.size_px, self.doc["background"]))
             )
 
+    def set_fade(self, percent):
+        """Show a wallpaper opacity at once. finish_fade makes the whole change one undo step."""
+        if not self.fading:
+            self.fading = self.snapshot()
+        self.doc.pop("wallpaper_opacity", None)
+        if percent < 100:
+            self.doc["wallpaper_opacity"] = percent / 100
+        if self.source and not self.source.missing:
+            self.last_frame = None
+            self.tick()
+        self.show_state()
+
+    def finish_fade(self):
+        if self.fading:
+            before, self.fading = self.fading, None
+            self.record(before)
+
     def clear(self):
         before = self.snapshot()
+        self.doc.pop("wallpaper_opacity", None)
         self.set_wall(None, media.Crop())
         self.record(before)
 

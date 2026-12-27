@@ -246,7 +246,7 @@ def main():
                             render.tile(render.inherit(w, doc), values), (w["x"], w["y"])
                         )
             out = (
-                media.compose(source.frame, size, crop)
+                media.behind(source.frame, size, crop, doc)
                 if source
                 else Image.new("RGB", size, doc["background"])
             )

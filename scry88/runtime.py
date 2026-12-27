@@ -12,7 +12,7 @@ from contextlib import ExitStack
 from datetime import datetime
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageColor
 
 from . import adapters, alerts, clips, context, displays, lights, media, orient, privacy, render, resources, safety, service, styles, theme
 from . import sensors as sensing
@@ -92,11 +92,12 @@ class Page:
         self.patches = []
         path, self.crop = media.load_binding(file) if wallpaper else (None, media.Crop())
         self.crop = crop or self.crop
-        if path:
+        # Do not decode a wallpaper that cannot be seen.
+        if path and doc.get("wallpaper_opacity", 1):
             try:
                 self.source = media.Background(path, view=(self.size, self.crop))
                 if not self.source.animated:
-                    self.still = media.compose(self.source.frame, self.size, self.crop)
+                    self.still = media.behind(self.source.frame, self.size, self.crop, doc)
                     self.close_wall()
             except (ValueError, OSError) as exc:
                 self.close_wall()
@@ -189,7 +190,9 @@ class Page:
     def build(self, frames):
         """Flatten fixed widgets. Return the base and what to paint on each frame."""
         if self.source:
-            base = Image.new("RGBA", self.size)
+            # Under the widgets lies what fades a moving wallpaper, so a frame costs no more to draw.
+            veil = 255 - round(255 * self.doc.get("wallpaper_opacity", 1))
+            base = Image.new("RGBA", self.size, (*ImageColor.getrgb(self.doc["background"]), veil) if veil else 0)
             paint = base.alpha_composite
         else:
             base = (

@@ -78,7 +78,7 @@ def picture(version, name, values, box):
             try:
                 source = media.Background(wall[0])
                 # Draw the widgets once more, over the wallpaper.
-                full = media.compose(source.frame, backup.theme.validate(doc), wall[1])
+                full = media.behind(source.frame, backup.theme.validate(doc), wall[1], doc)
                 image = render.render(doc, values, full)
                 image.thumbnail(box)
             except ERRORS:

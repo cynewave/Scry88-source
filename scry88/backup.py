@@ -317,6 +317,8 @@ def dashboard_changes(old, new, links=({}, {})):
         out.append("Dashboard font")
     if old.get("other") != new.get("other"):
         out.append("Wallpaper framing on the other side")
+    if old.get("wallpaper_opacity", 1) != new.get("wallpaper_opacity", 1):
+        out.append("Wallpaper opacity")
     if links[0].get("wallpaper") != links[1].get("wallpaper"):
         out.append("Wallpaper")
     pairs, gone, extra = pair_up(old["widgets"], new["widgets"])
