@@ -1,6 +1,12 @@
 # What has been tested
 
 
+## 1.0.3
+
+All 697 tests passed in English, German, Turkish and Arabic with PyQt6, again with PySide6, and in a single process with each toolkit. A test that froze in 13 of 180 runs with PySide6 finished in all 150 after the fix. A new test checks the cause directly.
+
+On one computer in Eco, with a portrait video wallpaper, an animated widget and seven others, drawing a picture went from 16.9 to 5.2 ms. The display service with its decoders went from 29.8 to 23.6% of one processor core. Its memory did not go down. Staying on without a monitor was tested with a stand-in panel and monitor, not by switching a real monitor off.
+
 ## 1.0.2
 
 All 691 tests passed in English, German, Turkish and Arabic, and again with PySide6. The new tests compare a faded wallpaper on the panel with the designer, for pictures and video, and check that a hidden wallpaper is not decoded. Physical sleep, unplug and overnight tests were not repeated on this version.

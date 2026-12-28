@@ -1,5 +1,5 @@
 pkgname=scry88
-pkgver=1.0.2
+pkgver=1.0.3
 pkgrel=1
 pkgdesc='Local mini-display designer and runtime'
 arch=('any')

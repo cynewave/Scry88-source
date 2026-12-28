@@ -1,5 +1,5 @@
 Name: scry88
-Version: 1.0.2
+Version: 1.0.3
 Release: 1
 Summary: Local mini-display designer and runtime
 License: GPL-3.0-or-later AND CC0-1.0 AND CC-BY-4.0 AND MIT

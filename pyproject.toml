@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "scry88"
-version = "1.0.2"
+version = "1.0.3"
 description = "Local Linux mini-display layout designer, simulator and USB output"
 readme = "README.md"
 license = "GPL-3.0-or-later"

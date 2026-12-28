@@ -4,7 +4,7 @@
 
 I wanted to look over at my screen and see the numbers I care about, on a background I actually like. That’s what I built Scry88 for. Pick a dashboard, change what you want and send it to your panel.
 
-[Install and get started](docs/INSTALL.md) · [User guide](docs/guide.md) · [What’s new in 1.0.2](CHANGELOG.md) · [Tested hardware](docs/VALIDATION.md)
+[Install and get started](docs/INSTALL.md) · [User guide](docs/guide.md) · [What’s new in 1.0.3](CHANGELOG.md) · [Tested hardware](docs/VALIDATION.md)
 
 ![Breakwater in landscape, with a clock and two gauges over a speedboat at sunset](docs/images/breakwater-landscape.jpg)
 
@@ -53,7 +53,7 @@ Scry88 runs locally. No account or telemetry. Online data sources are optional. 
 
 ## About the project
 
-**1.0.2 is complete.** This is an independent project. Lian Li does not make or endorse Scry88. The tested panel is 480 × 1920 pixels, USB ID `1cbe:a088`.
+**1.0.3 is complete.** This is an independent project. Lian Li does not make or endorse Scry88. The tested panel is 480 × 1920 pixels, USB ID `1cbe:a088`.
 
 [Security](SECURITY.md) · [Compatibility](docs/compatibility.md) · [Development](docs/development.md) · [Contributing](CONTRIBUTING.md) · [Dependencies](docs/DEPENDENCIES.md)
 

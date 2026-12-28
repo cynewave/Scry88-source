@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.3
 
 - Keep the panel on when your monitor turns off, under Panel, Screen care. Off at first.
 - Moving wallpapers take less processor time to draw, most of all in Eco, where they are also sharper.
