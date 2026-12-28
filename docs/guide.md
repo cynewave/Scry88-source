@@ -427,7 +427,7 @@ Choose how much Scry88 may do under **Panel → Performance**:
 
 | Mode | Moving pictures | Readings | Decoded size |
 |---|---|---|---|
-| Eco | 8 a second | every 2 seconds | two thirds |
+| Eco | 8 a second | every 2 seconds | two thirds, but full for a video wallpaper that fills the panel |
 | Balanced | 12 a second | every second | full |
 | Performance | 24 a second | twice a second | full |
 

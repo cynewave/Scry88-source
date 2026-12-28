@@ -145,6 +145,14 @@ class Videos(Base):
         self.addCleanup(small.close)
         self.assertFalse(small.framed, "Does not fill the panel, so the edges are still drawn")
 
+    def test_eco_never_stretches_a_video_that_fills_the_panel(self):
+        view = (1920, 480), media.Crop()
+        with patch.object(media.resources, "mode", media.resources.MODES["eco"]):
+            wall = media.Background(self.movie, view=view)
+        self.addCleanup(wall.close)
+        self.assertTrue(wall.framed)
+        self.assertEqual(wall.frame.size, view[0])
+
     def test_margins_stay_when_the_shape_matches_the_panel(self):
         tall = self.root / "tall.mp4"
         subprocess.run(["/usr/bin/ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=red:s=480x1920:r=12:d=1", "-c:v", "mpeg4", str(tall)], check=True)

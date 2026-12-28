@@ -298,9 +298,7 @@ def clip_scale(frame, size, affine):
         x = max(0, min(frame.width - size[0], round(x)))
         y = max(0, min(frame.height - size[1], round(y)))
         return frame.crop((x, y, x + size[0], y + size[1]))
-    return frame.transform(
-        size, Image.Transform.AFFINE, affine, resample=Image.Resampling.BILINEAR
-    )
+    return media.sample(frame, size, affine)
 
 
 def clip_parts(w, source, paper=None):

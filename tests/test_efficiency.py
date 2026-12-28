@@ -97,6 +97,21 @@ class Drawing(unittest.TestCase):
             time.sleep(0.02)
         self.assertIs(page.base, base)
 
+    def test_enlarging_gives_the_same_picture(self):
+        import random
+        noise = Image.frombytes("RGB", (24, 24), random.Random(1).randbytes(24 * 24 * 3))
+        for source in ((483, 858), (640, 360), (300, 75), (2400, 1350)):
+            frame = noise.resize(source, Image.Resampling.BICUBIC)
+            for size, crop in itertools.product(((1920, 480), (480, 1920)), (
+                    media.Crop(), media.Crop(1, 0, 0), media.Crop(1, 1, 1), media.Crop(3, 0.3, 0.8), media.Crop(0.5))):
+                with self.subTest(source=source, size=size, crop=crop):
+                    x, y, a, _ = media.geometry(source, size, crop)
+                    s = source[0] / a
+                    want = frame.transform(size, Image.Transform.AFFINE, (s, 0, -x * s, 0, s, -y * s),
+                                           resample=Image.Resampling.BILINEAR, fillcolor="#080e18")
+                    worst = max(high for _, high in ImageChops.difference(media.compose(frame, size, crop), want).getextrema())
+                    self.assertLessEqual(worst, 1)
+
     def test_decodes_only_what_is_shown(self):
         big = self.root / "big.png"
         Image.new("RGB", (1600, 1200), "red").save(big)
