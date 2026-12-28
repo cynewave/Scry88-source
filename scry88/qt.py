@@ -1,3 +1,5 @@
+import gc
+
 try:
     from PySide6 import QtCore as C
     from PySide6 import QtGui as G
@@ -50,6 +52,37 @@ class MessageBox(W.QMessageBox):
 
 
 W.QMessageBox = MessageBox
+
+
+class Cleaner(C.QObject):
+    """Runs Python's garbage collector in the window's thread only.
+
+    By itself it starts in whichever thread happens to run, such as the one that reads
+    sensors. If it then deletes parts of a closed window, that thread and the window
+    can wait for each other's locks forever."""
+
+    def __init__(self, parent):
+        super().__init__(parent)
+        self.turns = 0
+        gc.disable()
+        self.timer = C.QTimer(self)
+        self.timer.timeout.connect(self.clean)
+        self.timer.start(2000)
+
+    def clean(self):
+        # Like Python itself: nothing until enough is new, and old objects less often.
+        if gc.get_count()[0] > gc.get_threshold()[0]:
+            self.turns += 1
+            gc.collect(2 if self.turns % 15 == 0 else 1 if self.turns % 5 == 0 else 0)
+
+
+class Application(W.QApplication):
+    def __init__(self, *args):
+        super().__init__(*args)
+        self.cleaner = Cleaner(self)
+
+
+W.QApplication = Application
 
 
 def pixmap(im):
