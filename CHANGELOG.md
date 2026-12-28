@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Keep the panel on when your monitor turns off, under Panel, Screen care. Off at first.
+
 ## 1.0.2
 
 - Set the opacity of the wallpaper with the slider in the Wallpaper menu.

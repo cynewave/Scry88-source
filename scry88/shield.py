@@ -194,6 +194,9 @@ class Care(Settings):
         self.shift = W.QCheckBox("Move the picture by a few pixels now and then")
         self.shift.setToolTip("Every two minutes, only as far as no text is cut off")
         self.shift.clicked.connect(lambda on: self.set(shift=on))
+        self.awake = W.QCheckBox("Keep the panel on when my monitor turns off")
+        self.awake.setToolTip("It still turns off when the computer sleeps, and at the times you set")
+        self.awake.clicked.connect(lambda on: self.set(awake=on))
         self.dim = W.QCheckBox("Dim to")
         self.dim.setAccessibleName("Dim when I am away")
         self.level = W.QSpinBox()
@@ -213,6 +216,7 @@ class Care(Settings):
         self.line(ui.label("Never brighter than"), self.ceiling)
         self.line(self.dim, self.level, ui.label("after I am away for"), self.minutes)
         self.line(self.shift)
+        self.line(self.awake)
         self.note = ui.label("", "hint")
         self.note.setWordWrap(True)
         self.layout().addWidget(self.note)
@@ -226,6 +230,7 @@ class Care(Settings):
         self.filling = True
         self.ceiling.setValue(policy["ceiling"])
         self.shift.setChecked(policy["shift"])
+        self.awake.setChecked(policy["awake"])
         self.dim.setChecked(bool(policy["dim"]))
         if policy["dim"]:
             self.level.setValue(policy["dim"]["level"])
@@ -238,7 +243,9 @@ class Care(Settings):
         self.note.setText(
             "Your desktop does not report when you are away, so the panel will not dim here. Use Schedule, Brightness instead."
             if self.stamp is False
-            else "These only ever lower the brightness. They never turn the screen on."
+            else "The panel stays on while your monitor is off. What it shows while locked is chosen under Privacy."
+            if policy["awake"]
+            else "The panel turns off with your monitor."
         )
 
 

@@ -950,6 +950,8 @@ class Runner:
         self.follow()
         power, usb, adapter = self.power, self.usb, self.adapter
         blank = power.poll() if power else False
+        if blank and self.keeper.policy["awake"]:
+            blank = power.sleeping  # The monitors may be off, but not the computer
         if power and power.resumed:
             power.resumed = False
             self.release()

@@ -4,7 +4,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import MagicMock, call, patch
 
-from scry88 import power, runtime
+from scry88 import power, privacy, runtime
 
 
 class Power(unittest.TestCase):
@@ -71,6 +71,39 @@ class Power(unittest.TestCase):
             device.brightness.call_args_list, [call(52), call(1), call(27)]
         )
         self.assertEqual(device.frame.call_count, 3)
+
+    def test_staying_on_without_a_monitor(self):
+        """Only a monitor that is off is ignored: not sleep, the schedule or a lock."""
+        def play(steps, levels, **policy):
+            device = MagicMock()
+            device.__enter__.return_value = device
+            p = SimpleNamespace(sleeping=False, resumed=False, ready=MagicMock())
+            states = iter(steps)
+
+            def poll():
+                state = next(states)
+                p.sleeping = state == "sleep"
+                return state in ("off", "sleep")
+
+            p.poll = poll
+            lock = MagicMock(ready=True, state=lambda: True)
+            lock.begin.return_value = lock
+            real = privacy.Keeper
+            with (
+                patch("scry88.lianli.Panel", return_value=device),
+                patch("scry88.runtime.time.sleep"),
+                patch("scry88.runtime.Playlist.level", side_effect=levels),
+                patch.object(privacy, "load", lambda: privacy.DEFAULTS | policy),
+                patch.object(privacy, "Keeper", lambda: real(lambda: lock)),
+            ):
+                runtime.run("examples/day.scryprofile", usb=True, frames=len(steps), power=p)
+            return device.brightness.call_args_list
+
+        self.assertEqual(play(["on", "off", "on"], [52] * 3), [call(52), call(1), call(52)])
+        self.assertEqual(play(["on", "off", "on"], [52] * 3, awake=True), [call(52)])
+        self.assertEqual(play(["on", "off", "sleep"], [52] * 3, awake=True), [call(52), call(1)])
+        self.assertEqual(play(["on", "off", "off"], [52, 52, 0], awake=True), [call(52), call(1)])
+        self.assertEqual(play(["off"], [52], awake=True, locked=True, lock_show="off"), [call(1)])
 
     def test_headless_and_resume(self):
         with (

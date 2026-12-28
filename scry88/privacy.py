@@ -20,6 +20,7 @@ DEFAULTS = {
     "lock_show": None,  # While locked. None is the same as show, and is not written
     "backdrop": False,  # The wallpaper behind the clock. Written only when it is on
     "terminal": False,  # A shared terminal may stay while locked. Written only when it is on
+    "awake": False,  # Stay on when the monitors turn off. Written only when it is on
     "media": False,
     "ceiling": 100,
     "shift": False,
@@ -36,7 +37,7 @@ def path():
 
 
 def check(data):
-    dim = data["dim"] if isinstance(data, dict) and set(data) | {"lock_show", "backdrop", "terminal"} == set(DEFAULTS) else 0
+    dim = data["dim"] if isinstance(data, dict) and set(data) | {"lock_show", "backdrop", "terminal", "awake"} == set(DEFAULTS) else 0
     if not (
         (
             dim is None
@@ -50,7 +51,7 @@ def check(data):
         and all(type(data[k]) is bool for k in ("now", "locked", "media", "shift"))
         and data["show"] in SHOW
         and data.get("lock_show") in (None, *LOCK_SHOW)
-        and all(type(data.get(k, False)) is bool for k in ("backdrop", "terminal"))
+        and all(type(data.get(k, False)) is bool for k in ("backdrop", "terminal", "awake"))
         and type(data["ceiling"]) is int
         and 10 <= data["ceiling"] <= 100
     ):
@@ -76,7 +77,7 @@ def save(policy):
     policy = dict(check(policy))
     if not policy["locked"] or policy.get("lock_show") in (None, policy["show"]):
         policy.pop("lock_show", None)  # Versions without this choice can still read the file
-    for key in ("backdrop", "terminal"):
+    for key in ("backdrop", "terminal", "awake"):
         if not policy.get(key):
             policy.pop(key, None)
     devices.save(path(), json.dumps(policy))

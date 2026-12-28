@@ -39,7 +39,7 @@ class Settings(Base):
         privacy.change(locked=True, dim=dict(minutes=5, level=20))
         self.assertTrue(privacy.load()["locked"])
         self.assertEqual(privacy.path().stat().st_mode & 0o077, 0)
-        for bad in (dict(show="all"), dict(lock_show="all"), dict(backdrop=1), dict(terminal="yes"), dict(ceiling=0), dict(ceiling=True), dict(now=1), dict(dim={}),
+        for bad in (dict(show="all"), dict(lock_show="all"), dict(backdrop=1), dict(terminal="yes"), dict(awake=1), dict(ceiling=0), dict(ceiling=True), dict(now=1), dict(dim={}),
                     dict(dim=dict(minutes=0, level=5)), dict(command="x")):
             with self.assertRaises((ValueError, TypeError), msg=str(bad)):
                 privacy.change(**bad)
@@ -53,7 +53,7 @@ class Settings(Base):
             self.assertEqual(privacy.Keeper().state(), "chosen")
 
     def test_lock_choice_and_older_files(self):
-        old = {k: v for k, v in privacy.DEFAULTS.items() if k not in ("lock_show", "backdrop", "terminal")}
+        old = {k: v for k, v in privacy.DEFAULTS.items() if k not in ("lock_show", "backdrop", "terminal", "awake")}
         privacy.path().parent.mkdir(parents=True, exist_ok=True)
         privacy.path().write_text(json.dumps(old | {"locked": True, "show": "clock"}))
         self.assertEqual(privacy.load()["lock_show"], "clock", "As it was before")

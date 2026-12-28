@@ -42,7 +42,7 @@ class Pages(Base):
         self.assertIsNone(privacy.load()["dim"], "Not until it is turned on")
         c.dim.click()
         c.minutes.setValue(7)
-        self.assertEqual(privacy.load(), dict(now=False, locked=False, show="clock", lock_show=None, backdrop=False, terminal=False, media=True, ceiling=60,
+        self.assertEqual(privacy.load(), dict(now=False, locked=False, show="clock", lock_show=None, backdrop=False, terminal=False, awake=False, media=True, ceiling=60,
                                               shift=True, dim=dict(minutes=7, level=30)))
         self.assertIn("does not report", c.note.text())
         c.dim.click()
@@ -50,6 +50,20 @@ class Pages(Base):
         again = manager.Manager()
         self.addCleanup(again.icon.hide)
         self.assertEqual((again.care.ceiling.value(), again.privacy.show_what.currentData()), (60, "clock"))
+
+    def test_staying_on_without_a_monitor(self):
+        c = self.page.care
+        self.assertFalse(c.awake.isChecked())
+        self.assertIn("turns off with your monitor", c.note.text())
+        c.awake.click()
+        self.assertTrue(privacy.load()["awake"])
+        self.assertIn("under Privacy", c.note.text())
+        c.shift.click()
+        again = manager.Manager()
+        self.addCleanup(again.icon.hide)
+        self.assertTrue(again.care.awake.isChecked(), "Another choice must not undo it")
+        c.awake.click()
+        self.assertNotIn("awake", privacy.path().read_text(), "Older versions can read the file again")
 
     def test_command_line_and_lock_answer(self):
         with patch("sys.argv", ["scry88", "privacy", "on"]), patch("builtins.print") as said:
