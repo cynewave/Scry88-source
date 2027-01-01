@@ -24,17 +24,19 @@ Build with `python3 packaging/build.py all`, `python3 packaging/build.py wheel` 
 
 ## Checking a download
 
-Release packages are built and tested by GitHub from the public source. GitHub records which commit and workflow each file came from. No personal signing key is needed. With the [GitHub command line tool](https://cli.github.com), anyone can check a file:
+Packages built and attested by the GitHub release workflow (such as [v1.0.3](https://github.com/cynewave/Scry88-source/releases/tag/v1.0.3)) have a record linking each file to its source commit and workflow. No personal signing key is needed. With the [GitHub command line tool](https://cli.github.com), version 2.49 or newer, anyone can verify an attested file:
 
-    gh attestation verify scry88_*.deb --repo OWNER/REPOSITORY
+    gh attestation verify FILE --repo cynewave/Scry88-source
 
-This proves that the file was built by this repository's workflow. It cannot help if someone takes over the repository itself, so protect the account with two-step sign-in. Attestations need a public repository.
+Replace FILE with the downloaded filename. Successful verification confirms the file matches the attestation from this repository's workflow. It cannot help if someone takes over the repository itself, so protect the account with two-step sign-in. Attestations need a public repository.
 
-To check only that a download is complete, put `SHA256SUMS` in the same folder:
+For any release, download its `SHA256SUMS` into the same folder as the packages to check that the files match their published checksums:
 
     sha256sum --check --ignore-missing SHA256SUMS
 
-Packages built on your own computer have no such record. Do not offer them as releases.
+A matching checksum checks download integrity, not build provenance or signature authenticity.
+
+Some historical releases were built locally, including [v1.0.2](https://github.com/cynewave/Scry88-source/releases/tag/v1.0.2). Its packages are unsigned and have no GitHub build attestation. Check their published SHA256SUMS, but do not expect `gh attestation verify` to succeed for them. For new releases, use the protected GitHub release workflow described below. Do not offer locally built packages or manual workflow candidates as releases.
 
 After changing a dependency, edit `packaging/dependencies.json` and run `python3 tools/dependencies.py`. Tests compare the list with all package formats and with what the code imports.
 
